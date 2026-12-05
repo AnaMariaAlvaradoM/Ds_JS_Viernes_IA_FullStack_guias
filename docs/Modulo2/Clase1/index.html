@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro" data-tema-base="oscuro" data-empresa="dev-senior" data-paleta="cian">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Ana Alvarado">
+  <meta name="copyright" content="© 2026 Ana Alvarado — Todos los derechos reservados">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <title>Clase 1 · Setup React + arquitectura moderna · Ana Alvarado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.css">
+  <link rel="stylesheet" href="anaestilos-v12.css">
+</head>
+<body>
+  <a class="skip-link" href="#apertura">Saltar al contenido</a>
+  <div class="topline" id="topline" aria-hidden="true"></div>
+  <div class="controls" aria-label="Controles">
+    <button class="ctrl" id="temaBtn" type="button" aria-label="Cambiar tema">☀</button>
+    <button class="ctrl" id="fullscreenBtn" type="button" aria-label="Pantalla completa">⛶</button>
+  </div>
+
+  <div class="shell" id="shell" data-collapsed="false">
+    <aside class="sidebar" aria-label="Índice de la clase">
+      <div class="sb-top"><span class="brand-mark">A</span><div class="sb-title"><b>JavaScript AI Fullstack</b><span>Módulo 2 · Clase 1</span></div></div>
+      <button class="sb-toggle" id="collapseBtn" type="button" aria-label="Colapsar menú">‹</button>
+      <nav class="sb-nav" id="nav" aria-label="Secciones">
+        <a class="nav-item active" href="#portada"><span class="nav-index">00</span><span class="nav-label">Portada</span></a>
+        <span class="nav-group">Problema</span>
+        <a class="nav-item" href="#apertura"><span class="nav-index">01</span><span class="nav-label">Postman no es una pantalla</span></a>
+        <a class="nav-item" href="#objetivos"><span class="nav-index">02</span><span class="nav-label">Lo que lograrás hoy</span></a>
+        <span class="nav-group">Vite y proyecto React</span>
+        <a class="nav-item" href="#vite-concepto"><span class="nav-index">03</span><span class="nav-label">Traducir para el navegador</span></a>
+        <a class="nav-item" href="#vite-dentro"><span class="nav-index">04</span><span class="nav-label">Qué ocurre por dentro</span></a>
+        <a class="nav-item" href="#vite-proyecto"><span class="nav-index">05</span><span class="nav-label">Crear agendia-web</span></a>
+        <a class="nav-item" href="#vite-tailwind"><span class="nav-index">06</span><span class="nav-label">Tailwind y arquitectura</span></a>
+        <a class="nav-item" href="#vite-limites"><span class="nav-index">07</span><span class="nav-label">Límites de Vite</span></a>
+        <span class="nav-group">Componente y JSX</span>
+        <a class="nav-item" href="#componentes-concepto"><span class="nav-index">08</span><span class="nav-label">Una función de interfaz</span></a>
+        <a class="nav-item" href="#componentes-dentro"><span class="nav-index">09</span><span class="nav-label">De JSX a elementos</span></a>
+        <a class="nav-item" href="#componentes-aplicacion"><span class="nav-index">10</span><span class="nav-label">Piezas de Huellitas</span></a>
+        <a class="nav-item" href="#componentes-limites"><span class="nav-index">11</span><span class="nav-label">Límites de componentes</span></a>
+        <span class="nav-group">Props</span>
+        <a class="nav-item" href="#props-concepto"><span class="nav-index">12</span><span class="nav-label">Mismo molde, otros datos</span></a>
+        <a class="nav-item" href="#props-dentro"><span class="nav-index">13</span><span class="nav-label">El flujo de los datos</span></a>
+        <a class="nav-item" href="#props-tarjeta"><span class="nav-index">14</span><span class="nav-label">La tarjeta recibe</span></a>
+        <a class="nav-item" href="#props-lista"><span class="nav-index">15</span><span class="nav-label">Una tarjeta por servicio</span></a>
+        <a class="nav-item" href="#props-pausado"><span class="nav-index">16</span><span class="nav-label">El servicio pausado</span></a>
+        <a class="nav-item" href="#props-limites"><span class="nav-index">17</span><span class="nav-label">Límites de props</span></a>
+        <span class="nav-group">Entregar</span>
+        <a class="nav-item" href="#traza-practica"><span class="nav-index">18</span><span class="nav-label">Traza, Git y práctica</span></a>
+        <a class="nav-item" href="#cierre"><span class="nav-index">19</span><span class="nav-label">Cierre y puente</span></a>
+        <span class="nav-group">Consultar</span>
+        <a class="nav-item" href="#glosario"><span class="nav-index">20</span><span class="nav-label">Glosario</span></a>
+        <a class="nav-item" href="#documentacion"><span class="nav-index">21</span><span class="nav-label">Documentación</span></a>
+      </nav>
+      <div class="sb-prog"><div class="lbl"><span>Progreso</span><span id="progPct">0%</span></div><div class="track"><div class="fill" id="progFill"></div></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="hero view" id="portada" data-accent="1">
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow">Dev Senior · Módulo 2 · Clase 1</span>
+            <h1 class="hero-title">De JSON a interfaz reusable</h1>
+            <p class="hero-lead">Agendia deja de depender de Postman: hoy construyes el proyecto React, separas la interfaz en componentes y haces que una tarjeta cambie con sus props.</p>
+            <div class="meta"><span class="pill" data-hot>React + Vite</span><span class="pill">Componentes y JSX</span><span class="pill">Props</span></div>
+          </div>
+          <figure class="hero-visual">
+            <img src="img/portada-json-a-catalogo-react.png" alt="Una recepcionista transforma un catálogo de datos estructurados en cuatro tarjetas claras para mostrar a una clienta">
+            <figcaption class="hero-note">La misma información que antes vivía entre corchetes y comillas se convierte en una pantalla que la recepción puede usar.<span class="figura-credito">Ilustración original creada para esta clase.</span></figcaption>
+          </figure>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="section view" id="apertura" data-accent="1" data-layout="canvas" data-escena="apertura" hidden>
+          <div class="sec-head"><span class="sec-n">El problema</span><h2 class="sec-t">La recepcionista se pierde entre corchetes</h2><p class="sec-s">Huellitas ya tiene catálogo en la API, pero todavía no tiene una pantalla que una persona pueda usar.</p></div>
+          <div class="body">
+            <div class="micro-task">
+              <span class="component-label">Recuerda</span>
+              <p class="micro-task-q">En el Módulo 1, ¿qué responde <code>GET /api/servicios</code> y qué campos trae cada servicio?</p>
+              <details class="micro-reveal"><summary>Comprobar</summary><p class="micro-answer">Un arreglo JSON con un objeto por servicio: <code>id</code>, <code>nombre</code>, <code>descripcion</code>, <code>duracionMin</code>, <code>precio</code> y <code>activo</code>. Hoy la interfaz usa datos de prueba con esa misma forma, para que en la Clase 2 baste con pedírselos a la API.</p></details>
+            </div>
+            <article class="chat">
+              <div class="chat-head"><span class="chat-canal">WhatsApp · Huellitas Spa Canino</span><span class="chat-contexto">Solicitud de producto</span></div>
+              <ol class="chat-mensajes">
+                <li class="chat-msg"><span class="chat-avatar">VR</span><span class="chat-autor">Valentina <time>9:05 a. m.</time></span><p class="chat-texto">Equipo, los recordatorios con IA son lo máximo 🙌</p></li>
+                <li class="chat-msg"><span class="chat-avatar">VR</span><span class="chat-autor">Valentina <time>9:06 a. m.</time></span><p class="chat-texto">Pero hoy pasó algo: llegó una clienta nueva y preguntó qué servicios tenemos y cuánto cuestan. La recepcionista abrió Postman… y se perdió entre corchetes y comillas 😅</p></li>
+                <li class="chat-msg"><span class="chat-avatar">VR</span><span class="chat-autor">Valentina <time>9:07 a. m.</time></span><p class="chat-texto">¿Podemos tener una pantalla bonita con el catálogo? Algo que ella pueda mostrarle a la clienta en la tablet.</p></li>
+                <li class="chat-msg"><span class="chat-avatar">VR</span><span class="chat-autor">Valentina <time>9:08 a. m.</time></span><p class="chat-texto">Ah, y el Spa relajante está pausado mientras arreglan la tina. Que se note.</p></li>
+                <li class="chat-msg" data-lado="equipo"><span class="chat-avatar">EQ</span><span class="chat-autor">Equipo <time>9:30 a. m.</time></span><p class="chat-texto">Hoy empezamos la interfaz de Agendia.</p></li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section class="section view" id="objetivos" data-accent="1" data-layout="canvas" data-escena="objetivos" hidden>
+          <div class="sec-head"><span class="sec-n">Ruta de hoy</span><h2 class="sec-t">Lo que lograrás en esta sesión</h2><p class="sec-s">La pantalla nace con la misma forma de datos que la API para poder conectarla después sin cambiar sus tarjetas.</p></div>
+          <div class="body">
+            <div class="estado-proyecto" role="group" aria-label="El proyecto antes y después de la clase">
+              <div class="estado-antes"><span class="component-label">Antes de hoy</span><p>Agendia tiene backend, pero la recepcionista solo puede usarlo desde Postman.</p></div>
+              <div class="estado-flecha" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+              <div class="estado-despues"><span class="component-label">Al terminar</span><p>Agendia tiene una interfaz en React que muestra el catálogo de Huellitas en tarjetas, con el servicio pausado marcado.</p></div>
+            </div>
+            <ol class="objetivos">
+              <li><div><p class="obj-texto"><strong>Explicar</strong> qué hace Vite entre tu código y el navegador.</p><p class="obj-evidencia">abres <code>http://localhost:5173/src/App.jsx</code> y señalas en qué se convirtió una etiqueta de JSX.</p></div></li>
+              <li><div><p class="obj-texto"><strong>Construir</strong> componentes funcionales con JSX, cada uno en su archivo.</p><p class="obj-evidencia"><code>Encabezado</code> y <code>TarjetaServicio</code> viven en <code>src/components/</code> y <code>App</code> los usa sin errores en la consola.</p></div></li>
+              <li><div><p class="obj-texto"><strong>Construir</strong> un componente que cambia según sus props.</p><p class="obj-evidencia">la misma <code>TarjetaServicio</code> pinta los cuatro servicios con sus datos, y el pausado dice “No disponible por ahora”.</p></div></li>
+              <li><div><p class="obj-texto"><strong>Reconocer</strong> componentes y props en un negocio distinto.</p><p class="obj-evidencia">en la pantalla de otro negocio dices qué pieza se repite, qué cambia entre copias y qué props recibiría.</p></div></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section view" id="vite-concepto" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Vite · concepto</span><h2 class="sec-t">El navegador necesita un traductor</h2><p class="sec-s">JSX, paquetes de npm y actualización en caliente exigen una herramienta entre el código que escribes y lo que ejecuta el navegador.</p></div>
+          <div class="body">
+            <h3>3.1 · Para qué existe</h3>
+            <p>React se escribe con <strong>JSX</strong>: JavaScript con etiquetas parecidas a HTML adentro, como <code>const titulo = &lt;h1&gt;Hola&lt;/h1&gt;</code>. Es cómodo para describir una pantalla, pero no es JavaScript válido. Si pones esa línea en un <code>&lt;script&gt;</code> y abres el archivo con doble clic, el navegador se detiene con <code>Uncaught SyntaxError: Unexpected token '&lt;'</code>: no sabe qué hacer con el <code>&lt;</code> que abre la etiqueta.</p>
+            <p>Hay un segundo problema. Escribes <code>import { createRoot } from 'react-dom/client'</code>, pero el navegador no sabe dónde vive <code>react-dom</code>: ese paquete está en <code>node_modules</code>, una carpeta de tu disco que el navegador no conoce.</p>
+            <p>Y un tercero, de comodidad: cada vez que cambias una línea, quieres ver el resultado sin recargar la página ni perder lo que tenías en pantalla.</p>
+
+            <h3>3.2 · Qué es</h3>
+            <div class="definicion">
+              <div class="def-tecnica"><span class="component-label">Definición técnica</span><p class="def-termino">Vite</p><p>Vite es una herramienta de construcción para proyectos web. En desarrollo (<code>npm run dev</code>) levanta un servidor local que transforma cada archivo cuando el navegador lo pide (JSX a JavaScript, imports de npm a rutas que el navegador puede cargar) y actualiza la página en caliente (HMR, <em>Hot Module Replacement</em>) cuando guardas. Para publicar (<code>npm run build</code>) empaqueta todo en archivos optimizados dentro de <code>dist/</code>.</p></div>
+              <div class="def-vida"><span class="component-label">Explicación sencilla</span><p>Vite es el intérprete que se sienta entre tú y el navegador. Tú escribes en el idioma cómodo (JSX), él traduce al idioma del navegador (JavaScript), y cada vez que corriges una frase, el navegador la recibe al instante.</p><span class="component-label">En la vida real</span><p>Una editorial. El autor escribe el manuscrito con anotaciones a mano; la imprenta lo convierte en un libro que cualquiera puede leer. El autor no imprime, y el lector nunca ve las anotaciones.</p></div>
+            </div>
+
+            <h3>3.3 · Crear el laboratorio</h3>
+            <p>Vas a crear un proyecto de laboratorio, <code>ejemplos-react</code>, fuera de Agendia. Es tu banco de pruebas para los ejemplos de toda la clase.</p>
+            <div class="micro-task">
+              <span class="component-label">Para pensar</span>
+              <p class="micro-task-q">Con el laboratorio abierto en el navegador, vas a presionar el botón del contador tres veces y después cambiar el título en el código. Cuando guardes, ¿el contador vuelve a 0 o se queda en 3?</p>
+              <details class="micro-reveal"><summary>Comprobar</summary><p class="micro-answer">Se queda en 3. Vite no recarga la página: reemplaza solo el módulo que cambió (<code>App.jsx</code>) y React conserva lo que había en pantalla. Por eso puedes ajustar el diseño sin repetir los pasos que te llevaron hasta ahí.</p></details>
+            </div>
+            <p><strong>Desde:</strong> la carpeta donde guardas tus proyectos del curso (la misma donde está <code>agendia-api</code>). <strong>Qué hace:</strong> crea el proyecto con la plantilla de React. <strong>Por qué <code>--no-interactive</code>:</strong> sin esa bandera, create-vite hace preguntas (qué linter usar, si instala y arranca de una vez); con ella, usa las respuestas por defecto.</p>
+            <div class="code-block" data-tipo="terminal"><div class="code-head"><div><span class="code-context">Terminal · carpeta de proyectos</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-bash">npm create vite@latest ejemplos-react -- --template react --no-interactive</code></pre></div>
+            <p><strong>Resultado esperado:</strong> la terminal muestra <code>create-vite v9.4.0</code>, <code>Scaffolding project in …/ejemplos-react...</code> y al final las instrucciones <code>cd ejemplos-react</code>, <code>npm install</code>, <code>npm run dev</code>. El número de versión puede ser mayor.</p>
+            <p><strong>Desde:</strong> la misma carpeta. <strong>Qué hace:</strong> entra al proyecto, descarga React y Vite en <code>node_modules</code> y arranca el servidor de desarrollo.</p>
+            <div class="code-block" data-tipo="terminal"><div class="code-head"><div><span class="code-context">Terminal · carpeta de proyectos</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-bash">cd ejemplos-react
+npm install
+npm run dev</code></pre></div>
+            <div class="consola"><div class="consola-head">Pruébalo · terminal</div><ol><li class="in">npm run dev</li><li class="out">VITE v8.4.1 ready in 146 ms</li><li class="out">Local: http://localhost:5173/</li><li class="out">Network: use --host to expose</li></ol></div>
+            <p>Abre <code>http://localhost:5173/</code>. Ves la página de bienvenida de la plantilla: el título <strong>Get started</strong>, el texto <em>Edit src/App.jsx and save to test HMR</em> y un botón <strong>Count is 0</strong>.</p>
+            <p>Ahora presiona el botón tres veces (<strong>Count is 3</strong>). En Cursor abre <code>ejemplos-react/src/App.jsx</code>, busca la línea 19, <code>&lt;h1&gt;Get started&lt;/h1&gt;</code>, cámbiala por <code>&lt;h1&gt;Hola, React&lt;/h1&gt;</code> y guarda.</p>
+            <div class="consola"><div class="consola-head">Pruébalo · navegador y terminal</div><ol><li class="in">guardar App.jsx con el título cambiado</li><li class="out">Hola, React</li><li class="out">Count is 3</li><li class="out">[vite] (client) hmr update /src/App.jsx</li></ol></div>
+            <div class="checkpoint"><span class="component-label">Checkpoint</span><h3>El título cambió y el contador siguió en 3.</h3><p>No hubo recarga. La línea <code>hmr update</code> de la terminal es Vite avisando qué módulo reemplazó.</p></div>
+          </div>
+        </section>
+
+        <section class="section view" id="vite-dentro" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Vite · concepto</span><h2 class="sec-t">Tu JSX no llega intacto al navegador</h2><p class="sec-s">Vite transforma cada módulo cuando se pide y lo vuelve a entregar cuando guardas.</p></div>
+          <div class="body">
+            <h3>4.1 · Cómo funciona por dentro</h3>
+            <p>Con el servidor corriendo, abre en el navegador <code>http://localhost:5173/src/App.jsx</code>. No ves tu archivo: ves lo que Vite le entrega al navegador. Tu <code>&lt;h1&gt;Hola, React&lt;/h1&gt;</code> llegó convertido en una llamada de función, más o menos así:</p>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Traducción</span></div></div><pre><code class="language-plaintext">Lo que escribiste:   &lt;h1&gt;Hola, React&lt;/h1&gt;
+Lo que recibe el navegador:   _jsxDEV("h1", { children: "Hola, React" }, …)</code></pre></div>
+            <p>Eso es la traducción. Cada etiqueta de JSX se vuelve una llamada a una función de React que recibe el nombre de la etiqueta y sus datos. El navegador sí entiende llamadas de función.</p>
+            <div class="pipeline" role="group" aria-label="Recorrido de Vite desde el navegador hasta la actualización">
+              <div class="pipe-step"><span class="component-label">Entrada</span><h3>Navegador</h3><ul><li>pide index.html</li><li>pide main.jsx</li></ul></div>
+              <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+              <div class="pipe-step" data-emphasis><span class="component-label">Proceso</span><h3>Vite traduce</h3><ul><li>JSX → JavaScript</li><li>imports → rutas</li></ul></div>
+              <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+              <div class="pipe-step"><span class="component-label">Salida</span><h3>React pinta</h3><ul><li>App dentro de #root</li><li>HMR al guardar</li></ul></div>
+            </div>
+            <div class="papel"><p><strong>Recorrido completo</strong></p><p><code>Navegador pide http://localhost:5173/</code><br>↓<br>Vite entrega <code>index.html</code> → trae <code>&lt;div id="root"&gt;&lt;/div&gt;</code> y <code>&lt;script type="module" src="/src/main.jsx"&gt;</code><br>↓<br>Navegador pide <code>/src/main.jsx</code> → Vite lo traduce (JSX → JavaScript) y cambia <code>'react'</code> por una ruta que el navegador puede cargar<br>↓<br><code>main.jsx</code> importa <code>App.jsx</code> → el navegador lo pide → Vite lo traduce<br>↓<br><code>createRoot(document.getElementById('root')).render(&lt;App /&gt;)</code> → React pinta la interfaz dentro del <code>div #root</code><br>↓<br>Guardas <code>App.jsx</code> → Vite le avisa al navegador por una conexión abierta → el navegador pide solo <code>App.jsx</code> otra vez → React reemplaza ese componente sin recargar</p></div>
+            <p>La página casi no tiene HTML: <code>index.html</code> trae un <code>div</code> vacío con <code>id="root"</code>, y todo lo demás lo pinta React con JavaScript. Por eso a este tipo de aplicación se le llama <strong>SPA</strong> (<em>Single Page Application</em>): una sola página HTML cuyo contenido cambia con JavaScript.</p>
+            <p><code>npm run dev</code> y <code>npm run build</code> no hacen lo mismo. <code>dev</code> traduce archivo por archivo a medida que el navegador los pide, para que el arranque sea casi instantáneo. <code>build</code> traduce todo de una vez, lo junta y lo comprime en <code>dist/</code>, que es lo que se publica en un servidor.</p>
+
+            <h3>4.2 · Cómo reconocerlo</h3>
+            <p>Hazte esta pregunta: <strong>¿el código que escribo es el mismo que ejecuta el navegador?</strong> Si escribes JSX, TypeScript o imports de npm, la respuesta es no, y necesitas una herramienta de construcción en el medio. Si escribes HTML, CSS y JavaScript que el navegador entiende tal cual, no la necesitas.</p>
+            <p>La segunda pista: el proyecto tiene un <code>package.json</code> con un script <code>dev</code> y otro <code>build</code>. Eso dice que hay un paso de traducción antes de publicar.</p>
+
+            <h3>4.3 · La misma idea en otros negocios</h3>
+            <div class="table-wrap"><table class="data-table"><caption>Escribir en un idioma cómodo y convertirlo para el destino</caption><thead><tr><th>Negocio</th><th>Lo que escribe la persona</th><th>La herramienta que traduce</th><th>Lo que recibe el destino</th></tr></thead><tbody><tr><td>Editorial (sin software)</td><td>Manuscrito con correcciones a mano</td><td>Imprenta</td><td>Libro impreso</td></tr><tr><td>Aplicación de Android</td><td>Código en Kotlin</td><td>Compilador de Android Studio</td><td>Archivo <code>.apk</code> que instala el celular</td></tr><tr><td>Sitio de un banco hecho en Angular</td><td>Componentes en TypeScript</td><td>Angular CLI</td><td>JavaScript optimizado en el navegador</td></tr><tr><td>Tienda en línea con Vue</td><td>Archivos <code>.vue</code></td><td>Vite (la misma herramienta)</td><td>JavaScript para el navegador</td></tr></tbody></table></div>
+            <p>En la aplicación de Android, el equipo escribe en Kotlin, un lenguaje cómodo para personas, pero el celular no ejecuta Kotlin directamente. Android Studio lo compila y lo empaqueta en un <code>.apk</code>. Mientras programan, el emulador se actualiza al guardar, igual que el HMR de Vite. El principio es el mismo: escribir en un idioma cómodo y dejar que una herramienta lo convierta en el idioma del destino.</p>
+          </div>
+        </section>
+
+        <section class="section view" id="vite-proyecto" data-accent="1" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Vite · aplicación</span><h2 class="sec-t">Crear el proyecto donde vive la pantalla</h2><p class="sec-s">Valentina pidió una pantalla que la recepcionista pueda mostrarle a una clienta. Este primer concepto no pinta el catálogo todavía: crea <code>agendia-web</code>.</p></div>
+          <div class="body">
+            <h3>5.1 · Separar interfaz y API</h3>
+            <p>La API y la interfaz son dos programas distintos: uno corre en Node y responde JSON; el otro corre en el navegador y pinta pantallas. Tienen dependencias, comandos y puertos distintos (3000 y 5173). Separados, cada uno se puede cambiar, probar y publicar sin tocar el otro. Mañana podría existir una app de celular que use la misma API.</p>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Estructura</span></div></div><pre><code class="language-plaintext">tus-proyectos/
+├── agendia-api/      ← Módulo 1: Express + Prisma + IA, puerto 3000
+├── agendia-web/      ← hoy: React + Vite, puerto 5173
+└── ejemplos-react/   ← el laboratorio de la clase (no es parte de Agendia)</code></pre></div>
+            <p>Hoy <code>agendia-api</code> no necesita estar corriendo: la interfaz usa datos de prueba. En la Clase 2 corren los dos a la vez.</p>
+
+            <h3>5.2 · Crear agendia-web</h3>
+            <p>Si el laboratorio sigue corriendo, detenlo con <code>Ctrl + C</code> en su terminal.</p>
+            <p><strong>Desde:</strong> la carpeta donde están <code>agendia-api</code> y <code>ejemplos-react</code>. <strong>Qué hace:</strong> crea <code>agendia-web</code> con la plantilla de React, instala sus dependencias y arranca el servidor.</p>
+            <div class="code-block" data-tipo="terminal"><div class="code-head"><div><span class="code-context">Terminal · carpeta de proyectos</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-bash">npm create vite@latest agendia-web -- --template react --no-interactive
+cd agendia-web
+npm install
+npm run dev</code></pre></div>
+            <p><strong>Resultado esperado:</strong> la misma página de bienvenida del laboratorio en <code>http://localhost:5173/</code>. En Cursor: <strong>File → Open Folder</strong> → <code>agendia-web</code>, y abre la terminal integrada (<strong>Terminal → New Terminal</strong>) para los comandos que siguen.</p>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Proyecto generado</span></div></div><pre><code class="language-plaintext">agendia-web/
+├── .gitignore          lo que Git no sube (node_modules, dist)
+├── .oxlintrc.json      reglas del revisor de código (oxlint)
+├── README.md
+├── index.html          la única página HTML: trae &lt;div id="root"&gt;
+├── package.json        dependencias y scripts dev, build, lint, preview
+├── vite.config.js      configuración de Vite
+├── public/             archivos que se sirven tal cual (favicon.svg, icons.svg)
+└── src/
+    ├── main.jsx        punto de entrada: monta App dentro de #root
+    ├── App.jsx         el componente principal (hoy, la bienvenida)
+    ├── App.css         estilos de la bienvenida
+    ├── index.css       estilos globales de la plantilla
+    └── assets/         imágenes de la bienvenida</code></pre></div>
+
+            <h3>5.3 · Conectar React con la página</h3>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Generado</span><span class="archivo-nombre">main.jsx</span><span class="archivo-ruta">agendia-web/src/</span></div>
+              <p class="archivo-intro">Este archivo lo generó create-vite y hoy no se toca, pero es la primera pieza que corre: conecta el HTML con React. Entenderlo explica dónde aparece todo lo que construyas.</p>
+              <div class="lectura">
+                <div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Conectar React con la página</h3><p class="lectura-proposito">La raíz vacía de <code>index.html</code> se convierte en el lugar que controla React.</p></div>
+                <div class="lectura-cuerpo">
+                  <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–10</span><span class="code-file">main.jsx</span></div></div><pre class="line-numbers" data-start="1"><code class="language-jsx">import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;,
+)</code></pre></div>
+                  <ol class="notas">
+                    <li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">import { StrictMode } from 'react'</code></div><p>Trae <code>StrictMode</code> del paquete <code>react</code>. Las llaves indican que se trae una pieza con nombre propio de las muchas que exporta el paquete. Vite cambia <code>'react'</code> por la ruta real dentro de <code>node_modules</code>.</p></li>
+                    <li class="nota" data-lineas="2"><div class="nota-cabeza"><span class="nota-lineas">L2</span><code class="nota-codigo">import { createRoot } from 'react-dom/client'</code></div><p><code>react-dom</code> es la parte de React que sabe pintar en el navegador. <code>createRoot</code> crea el punto donde React toma el control de un elemento de la página.</p></li>
+                    <li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">import './index.css'</code></div><p>Importar un CSS desde JavaScript no existe en el navegador; lo resuelve Vite, que inserta esos estilos en la página. Por aquí entrará Tailwind.</p></li>
+                    <li class="nota" data-lineas="4"><div class="nota-cabeza"><span class="nota-lineas">L4</span><code class="nota-codigo">import App from './App.jsx'</code></div><p>Trae el componente principal. Sin llaves, porque <code>App.jsx</code> lo exporta como su valor <strong>por defecto</strong> (<code>export default App</code>). El <code>./</code> dice que el archivo está en la misma carpeta.</p></li>
+                    <li class="nota" data-lineas="6"><div class="nota-cabeza"><span class="nota-lineas">L6</span><code class="nota-codigo">createRoot(document.getElementById('root'))</code></div><p>Busca en <code>index.html</code> el <code>div</code> con <code>id="root"</code> y lo convierte en la raíz de React: desde ahí hacia adentro, la página la pinta React.</p></li>
+                    <li class="nota" data-lineas="6-10"><div class="nota-cabeza"><span class="nota-lineas">L6–10</span><code class="nota-codigo">.render(&lt;StrictMode&gt;&lt;App /&gt;…)</code></div><p>Pinta <code>App</code> dentro de esa raíz. <code>StrictMode</code> no se ve en pantalla: en desarrollo activa revisiones extra que avisan en la consola de errores comunes. La coma final antes del <code>)</code> es válida en JavaScript y la deja la plantilla.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><p class="build-step-purpose">Abre <code>http://localhost:5173/src/main.jsx</code> en el navegador y busca <code>createRoot</code>: es el mismo código, traducido. La línea 8, <code>&lt;App /&gt;</code>, aparece como una llamada <code>_jsxDEV(App, …)</code>.</p></div></div></div>
+              <details class="code-reveal" data-archivo="main.jsx"><summary><span><span class="code-reveal-title">main.jsx · archivo completo</span><span class="code-reveal-note">10 líneas · generado, no se edita</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Generado</span><span class="code-file">main.jsx</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-jsx">import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;,
+)</code></pre></div></div></details>
+            </article>
+
+            <h3>5.4 · Limpiar la bienvenida</h3>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Reemplazar</span><span class="archivo-nombre">App.jsx</span><span class="archivo-ruta">agendia-web/src/</span></div>
+              <p class="archivo-intro">La bienvenida de la plantilla no es de Huellitas. La reemplazas por un <code>App</code> mínimo con el nombre del negocio, para tener una base limpia sobre la cual construir. Antes, borra lo que solo usaba la bienvenida: en el panel de Cursor, clic derecho → <strong>Delete</strong> sobre <code>src/App.css</code> y sobre la carpeta <code>src/assets/</code>.</p>
+              <div class="lectura">
+                <div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Una pantalla limpia con el nombre del negocio</h3><p class="lectura-proposito"><b>Necesidad:</b> la página muestra <em>Get started</em> y logos de Vite. La recepcionista debe ver Huellitas. <b>Dónde va:</b> borra todo el contenido de <code>src/App.jsx</code> y escribe esto.</p></div>
+                <div class="lectura-cuerpo">
+                  <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–9</span><span class="code-file">App.jsx</span></div></div><pre class="line-numbers" data-start="1"><code class="language-jsx">function App() {
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-8"&gt;
+      &lt;h1 className="text-3xl font-bold text-teal-700"&gt;Huellitas Spa Canino&lt;/h1&gt;
+    &lt;/main&gt;
+  )
+}
+
+export default App</code></pre></div>
+                  <ol class="notas">
+                    <li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">function App()</code></div><p>Un componente de React es una función de JavaScript cuyo nombre empieza con mayúscula. <code>main.jsx</code> la llama a través de <code>&lt;App /&gt;</code>.</p><p class="nota-enlace" data-dir="despues">El concepto completo llega en el siguiente momento de la clase.</p></li>
+                    <li class="nota" data-lineas="2"><div class="nota-cabeza"><span class="nota-lineas">L2</span><code class="nota-codigo">return (</code></div><p>Lo que la función devuelve es lo que se pinta. El paréntesis permite escribir el JSX en varias líneas; sin él, un <code>return</code> seguido de un salto de línea devolvería <code>undefined</code>.</p></li>
+                    <li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">&lt;main className="…"&gt;</code></div><p><code>main</code> es la etiqueta HTML para el contenido principal de la página. En JSX el atributo de clases se llama <code>className</code>, no <code>class</code>, porque <code>class</code> es una palabra reservada de JavaScript. Las tres clases son de Tailwind y por ahora no hacen nada: Tailwind se instala en el paso siguiente.</p></li>
+                    <li class="nota" data-lineas="4"><div class="nota-cabeza"><span class="nota-lineas">L4</span><code class="nota-codigo">&lt;h1 className="…"&gt;</code></div><p>El título del negocio, con tres clases de Tailwind que lo harán más grande, en negrita y verde azulado cuando Tailwind esté instalado.</p></li>
+                    <li class="nota" data-lineas="5-7"><div class="nota-cabeza"><span class="nota-lineas">L5–7</span><code class="nota-codigo">cierres</code></div><p>Toda etiqueta que se abre se cierra, y la función termina después del <code>return</code>.</p></li>
+                    <li class="nota" data-lineas="9"><div class="nota-cabeza"><span class="nota-lineas">L9</span><code class="nota-codigo">export default App</code></div><p>Ofrece <code>App</code> como el valor principal de este archivo, para que <code>main.jsx</code> pueda escribir <code>import App from './App.jsx'</code>.</p></li>
+                  </ol>
+                </div>
+              </div>
+              <div class="active-build"><div class="build-step"><span class="build-step-index">▶</span><div class="build-step-copy"><h3 class="build-step-title">Pruébalo</h3><div class="consola"><div class="consola-head">Navegador</div><ol><li class="in">guardar App.jsx</li><li class="out">Huellitas Spa Canino</li></ol></div><p class="build-step-purpose">El título aparece grande y casi negro: es el estilo que todavía aplica <code>index.css</code> de la plantilla. Las clases de Tailwind se ignoran, porque nadie las ha definido.</p></div></div></div>
+              <details class="code-reveal" data-archivo="App.jsx"><summary><span><span class="code-reveal-title">App.jsx · como queda al terminar este momento</span><span class="code-reveal-note">9 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Reemplazar</span><span class="code-file">App.jsx</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-jsx">function App() {
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-8"&gt;
+      &lt;h1 className="text-3xl font-bold text-teal-700"&gt;Huellitas Spa Canino&lt;/h1&gt;
+    &lt;/main&gt;
+  )
+}
+
+export default App</code></pre></div></div></details>
+            </article>
+          </div>
+        </section>
+
+        <section class="section view" id="vite-tailwind" data-accent="1" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Vite · aplicación</span><h2 class="sec-t">Estilos y carpetas con una responsabilidad</h2><p class="sec-s">Tailwind entra por Vite; la arquitectura crece solo cuando aparece la primera pieza de cada responsabilidad.</p></div>
+          <div class="body">
+            <h3>6.1 · Instalar Tailwind</h3>
+            <p>Tailwind es una librería de CSS de <strong>clases utilitarias</strong>: en lugar de escribir una regla CSS por cada elemento, le pones clases pequeñas que hacen una sola cosa (<code>p-8</code> es “relleno de 2 rem”, <code>font-bold</code> es “negrita”). Tailwind revisa tu código, ve qué clases usas y genera solo ese CSS. Para Huellitas significa estilos consistentes sin escribir un archivo CSS por componente.</p>
+            <p><strong>Desde:</strong> <code>agendia-web</code>, en una segunda terminal (deja <code>npm run dev</code> corriendo en la primera). <strong>Qué hace:</strong> instala Tailwind y su plugin para Vite.</p>
+            <div class="code-block" data-tipo="terminal"><div class="code-head"><div><span class="code-context">Terminal · agendia-web</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-bash">npm install tailwindcss @tailwindcss/vite</code></pre></div>
+            <p><strong>Resultado esperado:</strong> <code>added … packages</code> sin errores. En <code>package.json</code> aparecen <code>"tailwindcss"</code> y <code>"@tailwindcss/vite"</code> dentro de <code>dependencies</code>.</p>
+
+            <h3>6.2 · Que Vite genere el CSS</h3>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">vite.config.js</span><span class="archivo-ruta">agendia-web/</span></div>
+              <p class="archivo-intro"><code>vite.config.js</code> le dice a Vite qué extras usar al traducir. Hoy trae solo el plugin de React (el que entiende JSX y hace el HMR). Le sumas el de Tailwind, para que Vite genere el CSS de las clases que escribas.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">Que Vite genere el CSS de Tailwind</h3><p class="lectura-proposito"><b>Necesidad:</b> las clases de <code>App.jsx</code> no hacen nada porque nadie las convierte en CSS. <b>Dónde va:</b> agrega la línea 2 debajo del import de React, y en la línea 7 agrega <code>tailwindcss()</code> dentro del arreglo <code>plugins</code>, después de <code>react()</code>. Las líneas del medio ya estaban.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 2–7</span><span class="code-file">vite.config.js</span></div></div><pre class="line-numbers" data-start="2"><code class="language-javascript">import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(), tailwindcss()],</code></pre></div>
+                <ol class="notas">
+                  <li class="nota" data-lineas="2"><div class="nota-cabeza"><span class="nota-lineas">L2</span><code class="nota-codigo">import tailwindcss from '@tailwindcss/vite'</code></div><p>Trae el plugin oficial de Tailwind para Vite. La <code>@</code> indica un paquete publicado bajo la organización <code>tailwindcss</code> en npm.</p></li>
+                  <li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">import { defineConfig } from 'vite'</code></div><p>Ya estaba. <code>defineConfig</code> no cambia nada al ejecutarse: devuelve el mismo objeto, pero le permite a Cursor sugerir y revisar las opciones válidas.</p></li>
+                  <li class="nota" data-lineas="5"><div class="nota-cabeza"><span class="nota-lineas">L5</span><code class="nota-codigo">// https://vite.dev/config/</code></div><p>Ya estaba. Es el enlace a la documentación de configuración de Vite.</p></li>
+                  <li class="nota" data-lineas="6"><div class="nota-cabeza"><span class="nota-lineas">L6</span><code class="nota-codigo">export default defineConfig({</code></div><p>Ya estaba. Vite lee la exportación por defecto de este archivo para saber cómo trabajar.</p></li>
+                  <li class="nota" data-lineas="7"><div class="nota-cabeza"><span class="nota-lineas">L7</span><code class="nota-codigo">plugins: [react(), tailwindcss()],</code></div><p><code>plugins</code> es la lista de extras que Vite ejecuta al traducir cada archivo. <code>react()</code> y <code>tailwindcss()</code> son funciones: al llamarlas devuelven el plugin ya configurado. El orden no cambia el resultado aquí.</p></li>
+                </ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo · terminal de npm run dev</div><ol><li class="in">guardar vite.config.js</li><li class="out">[vite] vite.config.js changed, restarting server...</li><li class="out">[vite] server restarted.</li></ol></div>
+              <p>Vite se reinicia solo al cambiar su configuración. La página todavía no cambia: falta decirle a Tailwind dónde poner su CSS.</p>
+              <details class="code-reveal" data-archivo="vite.config.js"><summary><span><span class="code-reveal-title">vite.config.js · como queda al terminar este momento</span><span class="code-reveal-note">8 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">vite.config.js</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-javascript">import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { defineConfig } from 'vite'
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})</code></pre></div></div></details>
+            </article>
+
+            <h3>6.3 · Traer Tailwind</h3>
+            <article class="archivo">
+              <div class="archivo-ficha" data-tipo="apoyo"><span class="archivo-accion">Reemplazar · Apoyo</span><span class="archivo-nombre">index.css</span><span class="archivo-ruta">agendia-web/src/</span></div>
+              <p class="archivo-intro">Es el CSS global que <code>main.jsx</code> importa. La plantilla trae aquí sus colores y tipografía. Lo reemplazas por una sola línea que trae Tailwind.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Traer Tailwind</h3><p class="lectura-proposito"><b>Dónde va:</b> borra todo el contenido de <code>src/index.css</code> y deja solo esta línea.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Línea 1</span><span class="code-file">index.css</span></div></div><pre class="line-numbers" data-start="1"><code class="language-css">@import "tailwindcss";</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">@import "tailwindcss";</code></div><p><code>@import</code> es la instrucción de CSS para traer otra hoja de estilos. El plugin de Tailwind la reconoce y la reemplaza por tres cosas: un reinicio de estilos del navegador (<em>preflight</em>: quita márgenes y tamaños por defecto), las variables de diseño (colores, espacios, tamaños) y las clases que tu código usa.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo · navegador</div><ol><li class="in">guardar index.css</li><li class="out">Huellitas Spa Canino</li></ol></div>
+              <p>Ahora el título es verde azulado, en negrita y de 30 px, sobre fondo gris claro, con margen alrededor. Las clases de <code>App.jsx</code> empezaron a funcionar sin tocar ese archivo.</p>
+              <details class="code-reveal" data-archivo="index.css"><summary><span><span class="code-reveal-title">index.css · archivo completo</span><span class="code-reveal-note">1 línea · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Reemplazar</span><span class="code-file">index.css</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-css">@import "tailwindcss";</code></pre></div></div></details>
+            </article>
+
+            <h3>6.4 · Una página en español</h3>
+            <article class="archivo">
+              <div class="archivo-ficha" data-tipo="apoyo"><span class="archivo-accion">Editar · Apoyo</span><span class="archivo-nombre">index.html</span><span class="archivo-ruta">agendia-web/</span></div>
+              <p class="archivo-intro">Es la única página HTML del proyecto. Dos ajustes para que sea de Huellitas: el idioma y el título de la pestaña.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Una página en español con su nombre</h3><p class="lectura-proposito"><b>Dónde va:</b> en la línea 2 cambia <code>lang="en"</code> por <code>lang="es"</code>; en la línea 7 cambia <code>agendia-web</code> por <code>Huellitas · Servicios</code>. Las líneas del medio no cambian.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 2–7</span><span class="code-file">index.html</span></div></div><pre class="line-numbers" data-start="2"><code class="language-html">&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;link rel="icon" type="image/svg+xml" href="/favicon.svg" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;Huellitas · Servicios&lt;/title&gt;</code></pre></div>
+                <ol class="notas">
+                  <li class="nota" data-lineas="2"><div class="nota-cabeza"><span class="nota-lineas">L2</span><code class="nota-codigo">&lt;html lang="es"&gt;</code></div><p>Declara que la página está en español. El lector de pantalla pronuncia bien y el navegador no ofrece traducirla.</p></li>
+                  <li class="nota" data-lineas="3-4"><div class="nota-cabeza"><span class="nota-lineas">L3–4</span><code class="nota-codigo">&lt;head&gt; y &lt;meta charset="UTF-8" /&gt;</code></div><p>Abre la cabecera (información que no se ve) y declara la codificación UTF-8, la que permite tildes y la ñ de “uñas”.</p></li>
+                  <li class="nota" data-lineas="5"><div class="nota-cabeza"><span class="nota-lineas">L5</span><code class="nota-codigo">&lt;link rel="icon" …&gt;</code></div><p>El ícono de la pestaña. <code>/favicon.svg</code> se sirve desde <code>public/</code>, que Vite entrega tal cual.</p></li>
+                  <li class="nota" data-lineas="6"><div class="nota-cabeza"><span class="nota-lineas">L6</span><code class="nota-codigo">&lt;meta name="viewport" …&gt;</code></div><p>Le dice al celular o la tablet que use su ancho real. Sin esta línea, la tablet de la recepción mostraría la página en miniatura.</p></li>
+                  <li class="nota" data-lineas="7"><div class="nota-cabeza"><span class="nota-lineas">L7</span><code class="nota-codigo">&lt;title&gt;Huellitas · Servicios&lt;/title&gt;</code></div><p>El texto de la pestaña del navegador.</p></li>
+                </ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar index.html</li><li class="out">La pestaña del navegador dice “Huellitas · Servicios”.</li></ol></div>
+              <details class="code-reveal" data-archivo="index.html"><summary><span><span class="code-reveal-title">index.html · archivo completo</span><span class="code-reveal-note">13 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">index.html</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-html">&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;link rel="icon" type="image/svg+xml" href="/favicon.svg" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;Huellitas · Servicios&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id="root"&gt;&lt;/div&gt;
+    &lt;script type="module" src="/src/main.jsx"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div></details>
+            </article>
+
+            <h3>6.5 · Dónde va cada cosa</h3>
+            <p>Valentina va a pedir más: la agenda del día, el login de la recepcionista, el asistente con IA. Si todo vive en <code>App.jsx</code>, en un mes nadie encuentra nada. Por eso un proyecto de React profesional separa el código en carpetas <strong>por responsabilidad</strong>: cada carpeta responde una pregunta distinta.</p>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Arquitectura de src</span></div></div><pre><code class="language-plaintext">agendia-web/src/
+├── main.jsx          ¿dónde arranca? (generado)
+├── App.jsx           ¿qué se ve? (une las piezas)
+├── index.css         ¿qué estilos globales hay? (Tailwind)
+├── components/       piezas de interfaz reutilizables      ← hoy
+├── data/             datos de prueba                        ← hoy
+├── pages/            una pantalla completa por ruta         ← Clase 2
+├── services/         funciones que hablan con la API        ← Clase 2
+├── api/              el cliente HTTP configurado            ← Clase 2
+├── context/          datos que comparte toda la app         ← Clase 3
+└── utils/            funciones de apoyo sin interfaz        ← Clase 3</code></pre></div>
+            <p>Este reparto aplica el <strong>principio de responsabilidad única</strong>, la S de SOLID: cada pieza tiene una sola razón para cambiar. Si cambia el diseño de una tarjeta, se toca <code>components/</code>; si cambia la URL de la API, se toca <code>api/</code>. Ya lo hiciste en <code>agendia-api</code>, con <code>routes</code>, <code>controllers</code> y <code>services</code> separados: es la misma idea en el frontend.</p>
+            <p>Las carpetas se crean cuando el primer archivo las necesita, no antes. Git no guarda carpetas vacías, y una carpeta vacía no le dice nada a quien abre el proyecto. Hoy nacen <code>components/</code> y <code>data/</code>.</p>
+          </div>
+        </section>
+
+        <section class="section view" id="vite-limites" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Vite · límites</span><h2 class="sec-t">Vite no convierte toda página en React</h2><p class="sec-s">La herramienta tiene sentido cuando el navegador necesita ejecutar código transformado y la pantalla reacciona a datos o acciones.</p></div>
+          <div class="body">
+            <h3>7.1 · Cuándo no usarlo</h3>
+            <p>No uses React con Vite para una página estática (un menú, una página de contacto): HTML y CSS, o un generador de sitios estáticos, la resuelven con menos piezas y carga más rápido.</p>
+            <p>Tampoco es la mejor opción cuando lo principal es que la página aparezca bien en buscadores (una tienda pública, un blog). Con Vite, el HTML llega vacío y el contenido lo pinta JavaScript en el navegador. Para eso existen frameworks que pintan la página en el servidor, como Next.js o React Router en modo framework. Una herramienta interna, como la recepción de Huellitas, no necesita buscadores: ahí Vite es la opción simple y rápida.</p>
+
+            <h3>7.2 · Con qué se confunde</h3>
+            <div class="table-wrap"><table class="data-table"><caption>Vite no es React</caption><thead><tr><th></th><th>Vite</th><th>React</th></tr></thead><tbody><tr><td>Qué es</td><td>Herramienta de construcción y servidor de desarrollo</td><td>Librería para describir interfaces con componentes</td></tr><tr><td>Qué hace</td><td>Traduce JSX, resuelve imports, recarga en caliente, empaqueta</td><td>Decide qué pintar y lo actualiza cuando cambian los datos</td></tr><tr><td>¿Funciona sin el otro?</td><td>Sí: sirve también para Vue, Svelte o JavaScript puro</td><td>Sí: con otra herramienta (Next.js, Parcel)</td></tr></tbody></table></div>
+            <p>El punto donde chocan: cuando la consola muestra un error, conviene saber de quién es. Un error que aparece en la terminal de <code>npm run dev</code> o en un recuadro sobre la página al guardar (como <code>Adjacent JSX elements must be wrapped in an enclosing tag</code>) es de <strong>Vite</strong>: no pudo traducir el archivo. Un error en la consola del navegador mientras la página corre (como <code>Cannot read properties of undefined</code>) es de <strong>React</strong> o de tu JavaScript.</p>
+            <p>También se confunde con <strong>Create React App</strong> (<code>npx create-react-app</code>), la herramienta que usaban los tutoriales de antes. El equipo de React la declaró obsoleta en febrero de 2025 y recomienda Vite o un framework. Si un video empieza con <code>create-react-app</code>, los conceptos de React sirven; el comando de creación, no.</p>
+
+            <h3>7.3 · Variantes y casos límite</h3>
+            <p><strong>TypeScript.</strong> <code>--template react-ts</code> crea el mismo proyecto con archivos <code>.tsx</code> y tipos. Es la misma estructura; en este programa trabajamos en JavaScript.</p>
+            <p><strong>ESLint en lugar de oxlint.</strong> create-vite 9 instala <strong>oxlint</strong> como revisor de código (el script <code>npm run lint</code>). Con <code>--eslint</code> instala ESLint, el revisor que usan la mayoría de tutoriales. Los dos detectan errores comunes; para la clase da igual.</p>
+
+            <h3>7.4 · Errores frecuentes</h3>
+            <div class="cards">
+              <div class="card"><b>Fuera del proyecto</b><p>Ejecutar <code>npm run dev</code> fuera de la carpeta produce <code>npm error enoent Could not read package.json</code>. npm no encuentra el archivo que define <code>dev</code>. Se corrige con <code>cd agendia-web</code>.</p></div>
+              <div class="card"><b>Servidor duplicado</b><p>Vite 8 muestra <code>Error: Found another Vite dev process for this project at http://localhost:5173/</code>. Ya hay un servidor corriendo; usa esa terminal o ciérrala con <code>Ctrl + C</code>.</p></div>
+              <div class="card"><b>Doble clic en index.html</b><p>La página sale en blanco porque nadie traduce <code>main.jsx</code>. Se abre siempre la dirección que muestra <code>npm run dev</code>.</p></div>
+              <div class="card"><b>Falta el separador --</b><p>Sin <code>--</code> antes de <code>--template</code>, npm se queda las opciones y create-vite usa su plantilla por defecto. Los dos guiones sueltos significan “lo que sigue es para el programa, no para npm”.</p></div>
+            </div>
+
+            <h3>7.5 · En un sistema real</h3>
+            <p>Lo que se publica es la carpeta <code>dist/</code> que genera <code>npm run build</code>, no el servidor de desarrollo. <code>npm run dev</code> solo existe en tu computador: es rápido porque no optimiza. <code>dist/</code> trae los archivos comprimidos y con nombres que cambian en cada versión (<code>index-LL2AqqA3.js</code>), para que el navegador no use una copia vieja guardada. Por eso <code>.gitignore</code> excluye <code>dist/</code>: se genera de nuevo en cada publicación.</p>
+
+            <h3>7.6 · Conexión</h3>
+            <p>En el Módulo 1 Node ejecutaba tu JavaScript tal cual. En el frontend apareció un paso nuevo: alguien traduce tu código antes de que llegue al navegador, y ese alguien es Vite. Resolvió dónde va a vivir la pantalla de Valentina y le dio estilos con Tailwind. Pero la pantalla todavía es un solo título dentro de <code>App</code>. Para el catálogo hacen falta piezas que se puedan repetir: componentes.</p>
+            <div class="socratica"><span class="component-label">Para pensar</span><p class="socratica-q">Una agencia de viajes escribe su sitio con componentes de Vue en archivos <code>.vue</code> y lo prueba con <code>npm run dev</code>. Cuando lo publica, sube la carpeta <code>dist/</code>. ¿Qué papel cumple Vite en ese proyecto, y por qué no suben los archivos <code>.vue</code> directamente al servidor?</p><details class="reveal"><summary>Ver respuesta</summary><div class="reveal-body"><p class="lead-answer">Vite es la herramienta de construcción: en desarrollo traduce los <code>.vue</code> a JavaScript y recarga en caliente; con <code>npm run build</code> genera <code>dist/</code>. Los <code>.vue</code> no se suben porque el navegador no los entiende, igual que no entiende JSX. La prueba: el código que escriben no es el que ejecuta el navegador.</p></div></details></div>
+          </div>
+        </section>
+
+        <section class="section view" id="componentes-concepto" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Componente y JSX · concepto</span><h2 class="sec-t">Una función que devuelve interfaz</h2><p class="sec-s">La estructura se escribe una vez, recibe un nombre y se usa como etiqueta cuantas veces haga falta.</p></div>
+          <div class="body">
+            <h3>8.1 · Para qué existe</h3>
+            <p>Imagina una página con dos libros escrita en HTML suelto. Solo para leer, no la escribas:</p>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">HTML repetido</span></div></div><pre><code class="language-html">&lt;article&gt;
+  &lt;h2&gt;Recetas de la abuela&lt;/h2&gt;
+  &lt;p&gt;120 páginas&lt;/p&gt;
+&lt;/article&gt;
+&lt;article&gt;
+  &lt;h2&gt;Recetas de la abuela&lt;/h2&gt;
+  &lt;p&gt;120 páginas&lt;/p&gt;
+&lt;/article&gt;</code></pre></div>
+            <p>Funciona, pero la estructura de la tarjeta está escrita dos veces. Si mañana cada tarjeta debe mostrar también el autor, hay que editar cada copia, y con veinte libros alguna se queda sin editar.</p>
+            <p>Lo que hace falta es escribir la tarjeta <strong>una vez</strong>, con un nombre, y usarla como si fuera una etiqueta más.</p>
+
+            <h3>8.2 · Qué es</h3>
+            <div class="definicion"><div class="def-tecnica"><span class="component-label">Definición técnica</span><p class="def-termino">Componente funcional y JSX</p><p>Un componente funcional es una función de JavaScript, con nombre en mayúscula, que devuelve JSX. JSX es una extensión de la sintaxis de JavaScript que permite escribir etiquetas parecidas a HTML dentro del código; cada etiqueta se traduce a una llamada que crea un elemento de React.</p></div><div class="def-vida"><span class="component-label">Explicación sencilla</span><p>Un componente es una pieza de pantalla con nombre propio. La defines una vez como función y después la usas como etiqueta: <code>&lt;Libro /&gt;</code>. JSX es la forma de escribir, dentro de esa función, cómo se ve la pieza.</p><span class="component-label">En la vida real</span><p>Un sello de la notaría. Se fabrica una vez con su diseño y se estampa en cada documento. Cambiar el diseño del sello cambia todas las estampas que se hagan desde ese momento.</p></div></div>
+
+            <h3>8.3 · Construir la estantería</h3>
+            <div class="micro-task"><span class="component-label">Para pensar</span><p class="micro-task-q">En el paso 3 vas a escribir <code>&lt;Libro /&gt;</code> dos veces dentro de <code>App</code>. Antes de guardar: ¿cuántas veces aparece “Recetas de la abuela” en la página?</p><details class="micro-reveal"><summary>Comprobar</summary><p class="micro-answer">Dos veces. Cada <code>&lt;Libro /&gt;</code> llama otra vez a la función <code>Libro</code>, y cada llamada devuelve su propio pedazo de interfaz. Escribir la función una vez no limita cuántas veces se usa.</p></details></div>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Reemplazar · Ejemplo</span><span class="archivo-nombre">App.jsx</span><span class="archivo-ruta">ejemplos-react/src/</span></div>
+              <p class="archivo-intro">Este archivo muestra la idea completa en 22 líneas: un componente propio (<code>Libro</code>) y un componente principal (<code>App</code>) que lo usa dos veces. Con <code>npm run dev</code> corriendo en <code>ejemplos-react</code>, abre <code>src/App.jsx</code>.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">Una página que es una función</h3><p class="lectura-proposito"><b>Necesidad:</b> empezar con lo mínimo que se ve: una estantería con su título. <b>Dónde va:</b> borra todo el contenido de <code>ejemplos-react/src/App.jsx</code> y escribe esto.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–9</span><span class="code-file">App.jsx</span></div></div><pre class="line-numbers" data-start="1"><code class="language-jsx">function App() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Mi estantería&lt;/h1&gt;
+    &lt;/main&gt;
+  )
+}
+
+export default App</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">function App()</code></div><p>Declara una función llamada <code>App</code>. Como su nombre empieza con mayúscula y devuelve JSX, React la trata como componente. <code>main.jsx</code> la usa con <code>&lt;App /&gt;</code>.</p></li><li class="nota" data-lineas="2"><div class="nota-cabeza"><span class="nota-lineas">L2</span><code class="nota-codigo">return (</code></div><p>Lo que devuelve la función es lo que React pinta. El paréntesis permite escribir el JSX en varias líneas: sin él, un <code>return</code> con salto de línea devolvería <code>undefined</code> y no se vería nada.</p></li><li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">&lt;main&gt;</code></div><p>Una etiqueta de JSX con nombre en minúscula: React la convierte en la etiqueta HTML <code>&lt;main&gt;</code> de verdad. Envuelve todo lo que devuelve el componente, porque una función devuelve <strong>un</strong> valor, y en JSX ese valor es <strong>un</strong> elemento raíz.</p></li><li class="nota" data-lineas="4"><div class="nota-cabeza"><span class="nota-lineas">L4</span><code class="nota-codigo">&lt;h1&gt;Mi estantería&lt;/h1&gt;</code></div><p>Texto fijo dentro de un título, igual que en HTML.</p></li><li class="nota" data-lineas="5-7"><div class="nota-cabeza"><span class="nota-lineas">L5–7</span><code class="nota-codigo">cierres</code></div><p>Cierra <code>main</code>, el paréntesis del <code>return</code> y la función.</p></li><li class="nota" data-lineas="9"><div class="nota-cabeza"><span class="nota-lineas">L9</span><code class="nota-codigo">export default App</code></div><p>Ofrece <code>App</code> como el valor principal del archivo; <code>main.jsx</code> lo importa sin llaves.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar App.jsx</li><li class="out">Mi estantería</li></ol></div>
+
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">Un componente propio</h3><p class="lectura-proposito"><b>Necesidad:</b> quieres una tarjeta de libro que se pueda repetir. Primero la defines. <b>Dónde va:</b> al inicio del archivo, antes de <code>function App()</code>, dejando una línea en blanco entre las dos funciones.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–10</span><span class="code-file">App.jsx</span></div></div><pre class="line-numbers" data-start="1"><code class="language-jsx">function Libro() {
+  const paginas = 120
+
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;Recetas de la abuela&lt;/h2&gt;
+      &lt;p&gt;{paginas} páginas&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">function Libro()</code></div><p>Otro componente: una función con nombre en mayúscula. La mayúscula no es estilo, es la regla con la que JSX distingue un componente tuyo (<code>&lt;Libro /&gt;</code>) de una etiqueta HTML (<code>&lt;article&gt;</code>).</p></li><li class="nota" data-lineas="2"><div class="nota-cabeza"><span class="nota-lineas">L2</span><code class="nota-codigo">const paginas = 120</code></div><p>Una variable normal de JavaScript dentro del componente. Antes del <code>return</code> puedes escribir cualquier JavaScript: calcular, preparar textos, decidir.</p></li><li class="nota" data-lineas="4-5"><div class="nota-cabeza"><span class="nota-lineas">L4–5</span><code class="nota-codigo">return y article</code></div><p>El componente devuelve un <code>article</code>, la etiqueta HTML para una pieza de contenido independiente, como una tarjeta. Es el elemento raíz de <code>Libro</code>.</p></li><li class="nota" data-lineas="6"><div class="nota-cabeza"><span class="nota-lineas">L6</span><code class="nota-codigo">&lt;h2&gt;…&lt;/h2&gt;</code></div><p>El título del libro, fijo por ahora.</p></li><li class="nota" data-lineas="7"><div class="nota-cabeza"><span class="nota-lineas">L7</span><code class="nota-codigo">&lt;p&gt;{paginas} páginas&lt;/p&gt;</code></div><p>Las llaves <code>{}</code> abren una ventana a JavaScript dentro del JSX: lo que va adentro se evalúa y su valor se pinta. Aquí pinta <code>120</code>, seguido del texto fijo <code> páginas</code>.</p></li><li class="nota" data-lineas="8-10"><div class="nota-cabeza"><span class="nota-lineas">L8–10</span><code class="nota-codigo">cierres</code></div><p>Cierra <code>article</code>, el <code>return</code> y la función.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar App.jsx</li><li class="out">Mi estantería</li></ol></div><p>No cambió nada, y es lo esperado: definir una función no la ejecuta. <code>Libro</code> existe, pero nadie la ha usado.</p>
+
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">3</span><h3 class="lectura-titulo">Usar el componente dos veces</h3><p class="lectura-proposito"><b>Necesidad:</b> la estantería debe mostrar libros. Usas <code>Libro</code> como si fuera una etiqueta. <b>Dónde va:</b> dentro de <code>App</code>, debajo de <code>&lt;h1&gt;Mi estantería&lt;/h1&gt;</code> (línea 15).</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 16–17</span><span class="code-file">App.jsx</span></div></div><pre class="line-numbers" data-start="16"><code class="language-jsx">      &lt;Libro /&gt;
+      &lt;Libro /&gt;</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="16-17"><div class="nota-cabeza"><span class="nota-lineas">L16–17</span><code class="nota-codigo">&lt;Libro /&gt;</code></div><p>Cada etiqueta con el nombre del componente le pide a React que llame a la función <code>Libro</code> y ponga aquí lo que devuelve. La barra antes de <code>&gt;</code> cierra la etiqueta en el mismo lugar: en JSX toda etiqueta sin contenido debe cerrarse así.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar App.jsx</li><li class="out">Mi estantería</li><li class="out">Recetas de la abuela · 120 páginas</li><li class="out">Recetas de la abuela · 120 páginas</li></ol></div>
+              <div class="callout" data-tone="warning"><span class="callout-icon">!</span><div><h3>Quítala y mira</h3><p>En la línea 16 cambia <code>&lt;Libro /&gt;</code> por <code>&lt;libro /&gt;</code> (minúscula) y guarda. Ese libro desaparece, y la consola del navegador dice <code>The tag &lt;libro&gt; is unrecognized in this browser. If you meant to render a React component, start its name with an uppercase letter.</code> Se lee así: con minúscula, React creyó que era una etiqueta HTML llamada <code>libro</code>, que no existe. Vuelve a escribir la mayúscula.</p></div></div>
+              <details class="code-reveal" data-archivo="ejemplos/react/App.jsx"><summary><span><span class="code-reveal-title">App.jsx · estantería · archivo completo</span><span class="code-reveal-note">22 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Reemplazar</span><span class="code-file">App.jsx</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-jsx">function Libro() {
+  const paginas = 120
+
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;Recetas de la abuela&lt;/h2&gt;
+      &lt;p&gt;{paginas} páginas&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}
+
+function App() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Mi estantería&lt;/h1&gt;
+      &lt;Libro /&gt;
+      &lt;Libro /&gt;
+    &lt;/main&gt;
+  )
+}
+
+export default App</code></pre></div></div></details>
+            </article>
+          </div>
+        </section>
+
+        <section class="section view" id="componentes-dentro" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Componente y JSX · concepto</span><h2 class="sec-t">El componente desaparece; queda lo que devuelve</h2><p class="sec-s">Vite traduce las etiquetas y React llama cada función de componente para producir elementos reales.</p></div>
+          <div class="body">
+            <figure class="figura"><div class="figura-stage"><img src="img/componente-una-definicion-dos-elementos.png" alt="Un molde de componente se usa dos veces y produce dos tarjetas separadas con la misma estructura"></div><figcaption>Una sola definición puede producir muchos elementos: cada uso llama otra vez a la función.<span class="figura-credito">Ilustración original creada para esta clase.</span></figcaption></figure>
+            <h3>9.1 · Cómo funciona por dentro</h3>
+            <p>Abre <code>http://localhost:5173/src/App.jsx</code> en el navegador. Así llegó tu estantería después de pasar por Vite (resumido):</p>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">JSX traducido</span></div></div><pre><code class="language-javascript">function Libro() {
+  const paginas = 120;
+  return _jsxDEV("article", { children: [
+    _jsxDEV("h2", { children: "Recetas de la abuela" }),
+    _jsxDEV("p", { children: [paginas, " páginas"] })
+  ] });
+}
+
+function App() {
+  return _jsxDEV("main", { children: [
+    _jsxDEV("h1", { children: "Mi estantería" }),
+    _jsxDEV(Libro, {}),
+    _jsxDEV(Libro, {})
+  ] });
+}</code></pre></div>
+            <ol class="ideas"><li><span><strong>La mayúscula decide.</strong> <code>&lt;article&gt;</code> se tradujo a <code>_jsxDEV("article", …)</code>, con el nombre entre comillas: un texto, una etiqueta HTML. <code>&lt;Libro /&gt;</code> se tradujo a <code>_jsxDEV(Libro, …)</code>, sin comillas: la función misma. Con minúscula, React buscaría una etiqueta HTML.</span></li><li><span><strong>Un solo elemento raíz.</strong> Cada <code>return</code> devuelve una llamada <code>_jsxDEV</code>, y los demás elementos van dentro de su <code>children</code>. Dos etiquetas hermanas sin un padre serían dos valores en un mismo <code>return</code>, y una función de JavaScript devuelve uno solo.</span></li><li><span><strong>Las llaves son JavaScript.</strong> <code>{paginas}</code> se tradujo a <code>paginas</code>, la variable tal cual, dentro de la lista de hijos del <code>p</code>. Por eso dentro de las llaves cabe cualquier expresión.</span></li></ol>
+            <div class="pipeline" role="group" aria-label="Orden en que React pinta los componentes"><div class="pipe-step"><span class="component-label">main.jsx</span><h3>render(&lt;App /&gt;)</h3><ul><li>llama App()</li></ul></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><div class="pipe-step" data-emphasis><span class="component-label">App</span><h3>Devuelve main</h3><ul><li>h1</li><li>Libro × 2</li></ul></div><div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div><div class="pipe-step"><span class="component-label">Libro</span><h3>Devuelve article</h3><ul><li>h2 + p</li><li>dos veces</li></ul></div></div>
+            <p>React llama <code>App()</code>, recibe un <code>main</code> con un <code>h1</code> y dos elementos de tipo <code>Libro</code>. Después llama <code>Libro()</code> dos veces: cada llamada crea de nuevo <code>paginas = 120</code> y devuelve su propio <code>article</code>.</p>
+
+            <h3>9.2 · Cómo reconocerlo</h3>
+            <p>Hazte esta pregunta: <strong>¿esta pieza de pantalla se repite, o tiene una responsabilidad clara que merece nombre propio?</strong> Si se repite (una tarjeta, una fila, un botón con el mismo estilo) o si agruparla con un nombre hace que la pantalla se lea mejor (<code>Encabezado</code>, <code>PiePagina</code>), es un componente.</p>
+            <p>La pista visual: si al mirar una pantalla puedes dibujar cajas alrededor de partes que se parecen entre sí, cada caja es un componente.</p>
+
+            <h3>9.3 · La misma idea en otros negocios</h3>
+            <div class="table-wrap"><table class="data-table"><caption>Piezas que se repiten</caption><thead><tr><th>Negocio</th><th>La pieza que se repite</th><th>Componente</th><th>Dónde aparece</th></tr></thead><tbody><tr><td>Tienda en línea</td><td>Producto con foto, nombre y precio</td><td><code>TarjetaProducto</code></td><td>Catálogo, búsqueda, “también te puede gustar”</td></tr><tr><td>Banco</td><td>Movimiento con fecha, descripción y valor</td><td><code>FilaMovimiento</code></td><td>Extracto del mes, últimos movimientos</td></tr><tr><td>Red social</td><td>Publicación con autor, texto y “me gusta”</td><td><code>Publicacion</code></td><td>Inicio, perfil, búsqueda</td></tr><tr><td>Cafetería (sin software)</td><td>La tarjeta impresa de cada bebida en el menú de pared</td><td>El molde de la tarjeta</td><td>Una por bebida, todas con el mismo diseño</td></tr></tbody></table></div>
+            <p>En la tienda en línea, la tarjeta de producto aparece en tres pantallas distintas. Si es un componente <code>TarjetaProducto</code>, el día que agregan la etiqueta “envío gratis”, la cambian en un archivo y aparece en las tres. Si cada pantalla tuviera su HTML, habría tres lugares que actualizar y tarde o temprano mostrarían cosas distintas.</p>
+          </div>
+        </section>
+
+        <section class="section view" id="componentes-aplicacion" data-accent="1" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Componente y JSX · aplicación</span><h2 class="sec-t">Huellitas se divide en piezas con nombre</h2><p class="sec-s">Un encabezado aparece una vez; la tarjeta de servicio se repite. Cada componente vive en su propio archivo.</p></div>
+          <div class="body">
+            <h3>10.1 · Crear Encabezado</h3>
+            <p>Valentina pidió “una pantalla bonita con el catálogo”. Hoy <code>App</code> tiene un título suelto. Vas a sacar dos piezas a sus propios archivos, dentro de una carpeta nueva, <code>src/components/</code>: el encabezado y la tarjeta de servicio. Es la misma idea de <code>Libro</code> en el laboratorio, con una diferencia de proyecto real: <strong>un componente por archivo</strong>, para que cada pieza se encuentre por su nombre.</p>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Crear</span><span class="archivo-nombre">Encabezado.jsx</span><span class="archivo-ruta">agendia-web/src/components/</span></div>
+              <p class="archivo-intro">El encabezado es la parte de arriba del catálogo: el nombre del negocio y una frase. Sale de <code>App</code> a su propio archivo para que <code>App</code> solo se encargue de juntar piezas. En el panel de Cursor, clic derecho sobre <code>src</code> → <strong>New Folder</strong> → <code>components</code>; luego clic derecho sobre <code>components</code> → <strong>New File</strong> → <code>Encabezado.jsx</code>.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">El encabezado como componente</h3><p class="lectura-proposito"><b>Necesidad:</b> el título de Huellitas vive dentro de <code>App</code>. Para que <code>App</code> solo una piezas, el título pasa a su propio componente, con una frase debajo. <b>Dónde va:</b> en <code>src/components/Encabezado.jsx</code>, archivo nuevo y vacío.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–10</span><span class="code-file">Encabezado.jsx</span></div></div><pre class="line-numbers" data-start="1"><code class="language-jsx">function Encabezado() {
+  return (
+    &lt;header className="mb-8"&gt;
+      &lt;h1 className="text-3xl font-bold text-teal-700"&gt;Huellitas Spa Canino&lt;/h1&gt;
+      &lt;p className="text-slate-600"&gt;Servicios para consentir a tu perro&lt;/p&gt;
+    &lt;/header&gt;
+  )
+}
+
+export default Encabezado</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">function Encabezado()</code></div><p>Un componente: función con nombre en mayúscula. El archivo se llama igual que el componente, <code>Encabezado.jsx</code>, por costumbre de React: así se encuentra por su nombre.</p></li><li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">&lt;header className="mb-8"&gt;</code></div><p><code>header</code> es la etiqueta HTML para la cabecera de una página o sección, y es el elemento raíz del componente. <code>mb-8</code> es una clase de Tailwind: margen inferior de 2 rem, para separar el encabezado del catálogo.</p></li><li class="nota" data-lineas="4"><div class="nota-cabeza"><span class="nota-lineas">L4</span><code class="nota-codigo">&lt;h1 className="…"&gt;</code></div><p>El mismo título que tenía <code>App</code>. <code>text-3xl</code> es letra de 30 px, <code>font-bold</code> es negrita y <code>text-teal-700</code> es el verde azulado de Huellitas.</p></li><li class="nota" data-lineas="5"><div class="nota-cabeza"><span class="nota-lineas">L5</span><code class="nota-codigo">&lt;p className="text-slate-600"&gt;</code></div><p>Una frase debajo del título. <code>text-slate-600</code> es un gris medio: se lee, pero no compite con el título.</p></li><li class="nota" data-lineas="6-8"><div class="nota-cabeza"><span class="nota-lineas">L6–8</span><code class="nota-codigo">cierres</code></div><p>Cierra <code>header</code>, el <code>return</code> y la función.</p></li><li class="nota" data-lineas="10"><div class="nota-cabeza"><span class="nota-lineas">L10</span><code class="nota-codigo">export default Encabezado</code></div><p>Sin esta línea, el componente existe solo dentro de su archivo y <code>App</code> no lo puede importar.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar Encabezado.jsx</li><li class="out">Huellitas Spa Canino</li></ol></div><p>La página no cambia: igual que <code>Libro</code> en el laboratorio, el componente existe, pero nadie lo usa todavía.</p>
+              <div class="callout" data-tone="warning"><span class="callout-icon">!</span><div><h3>Quítala y mira</h3><p>Después del paso siguiente, borra <code>export default Encabezado</code> y guarda. La página queda en blanco y la consola dice <code>The requested module '/src/components/Encabezado.jsx' does not provide an export named 'default'</code>. <code>App</code> pidió la exportación por defecto y el archivo no la tiene. Vuelve a escribir la línea.</p></div></div>
+              <details class="code-reveal" data-archivo="Encabezado.jsx"><summary><span><span class="code-reveal-title">Encabezado.jsx · archivo completo</span><span class="code-reveal-note">10 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">Encabezado.jsx</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-jsx">function Encabezado() {
+  return (
+    &lt;header className="mb-8"&gt;
+      &lt;h1 className="text-3xl font-bold text-teal-700"&gt;Huellitas Spa Canino&lt;/h1&gt;
+      &lt;p className="text-slate-600"&gt;Servicios para consentir a tu perro&lt;/p&gt;
+    &lt;/header&gt;
+  )
+}
+
+export default Encabezado</code></pre></div></div></details>
+            </article>
+
+            <h3>10.2 · App usa el encabezado</h3>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">App.jsx</span><span class="archivo-ruta">agendia-web/src/</span></div>
+              <p class="archivo-intro"><code>App</code> deja de tener el título escrito a mano y pasa a usar <code>Encabezado</code>. Es el primer paso para que <code>App</code> sea solo el lugar donde se juntan las piezas.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">App usa el encabezado</h3><p class="lectura-proposito"><b>Necesidad:</b> el <code>Encabezado</code> existe, pero la página sigue mostrando el título viejo de <code>App</code>. <b>Dónde va:</b> agrega la línea 1 y una línea en blanco al inicio del archivo. Después reemplaza la línea del <code>&lt;h1&gt;…&lt;/h1&gt;</code> por <code>&lt;Encabezado /&gt;</code>.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–6</span><span class="code-file">App.jsx</span></div></div><pre class="line-numbers" data-start="1"><code class="language-jsx">import Encabezado from './components/Encabezado.jsx'
+
+function App() {
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-8"&gt;
+      &lt;Encabezado /&gt;</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">import Encabezado from './components/Encabezado.jsx'</code></div><p>Trae la exportación por defecto de <code>Encabezado.jsx</code>. La ruta empieza con <code>./</code> porque es relativa a <code>App.jsx</code>: desde <code>src/</code>, entra a <code>components/</code>.</p></li><li class="nota" data-lineas="3-5"><div class="nota-cabeza"><span class="nota-lineas">L3–5</span><code class="nota-codigo">App, return y main</code></div><p>Ya estaban. <code>main</code> sigue siendo el elemento raíz, con el fondo y el relleno de la página.</p></li><li class="nota" data-lineas="6"><div class="nota-cabeza"><span class="nota-lineas">L6</span><code class="nota-codigo">&lt;Encabezado /&gt;</code></div><p>Reemplaza el <code>h1</code>. React llama a la función <code>Encabezado</code> y pone aquí el <code>header</code> que devuelve.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar App.jsx</li><li class="out">Huellitas Spa Canino</li><li class="out">Servicios para consentir a tu perro</li></ol></div>
+            </article>
+
+            <h3>10.3 · Crear la tarjeta</h3>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Crear</span><span class="archivo-nombre">TarjetaServicio.jsx</span><span class="archivo-ruta">agendia-web/src/components/</span></div>
+              <p class="archivo-intro">La tarjeta es la pieza que se repite: un servicio con su nombre, su duración y su precio. Empieza con los datos del Baño completo escritos a mano, igual que <code>Libro</code> en el laboratorio. En <code>components</code>, <strong>New File</strong> → <code>TarjetaServicio.jsx</code>.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">3</span><h3 class="lectura-titulo">La tarjeta de un servicio</h3><p class="lectura-proposito"><b>Necesidad:</b> el catálogo necesita una tarjeta por servicio. Primero, una tarjeta. <b>Dónde va:</b> en <code>src/components/TarjetaServicio.jsx</code>, archivo nuevo y vacío.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–11</span><span class="code-file">TarjetaServicio.jsx</span></div></div><pre class="line-numbers" data-start="1"><code class="language-jsx">function TarjetaServicio() {
+  return (
+    &lt;article className="rounded-xl bg-white p-6 shadow"&gt;
+      &lt;h2 className="text-xl font-semibold text-slate-800"&gt;Baño completo&lt;/h2&gt;
+      &lt;p className="text-slate-600"&gt;60 minutos&lt;/p&gt;
+      &lt;p className="mt-4 text-2xl font-bold text-teal-700"&gt;$45.000&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}
+
+export default TarjetaServicio</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">function TarjetaServicio()</code></div><p>El componente de la tarjeta. El nombre dice qué muestra y en qué forma: una tarjeta de servicio.</p></li><li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">&lt;article className="…"&gt;</code></div><p><code>article</code> porque cada tarjeta es una pieza independiente. <code>rounded-xl</code> redondea las esquinas, <code>bg-white</code> le da fondo blanco, <code>p-6</code> deja relleno por dentro y <code>shadow</code> le pone una sombra suave.</p></li><li class="nota" data-lineas="4"><div class="nota-cabeza"><span class="nota-lineas">L4</span><code class="nota-codigo">&lt;h2 …&gt;Baño completo&lt;/h2&gt;</code></div><p>El nombre del servicio. Es <code>h2</code> porque está debajo del <code>h1</code> del encabezado. <code>text-xl</code>, <code>font-semibold</code> y <code>text-slate-800</code> le dan jerarquía.</p></li><li class="nota" data-lineas="5"><div class="nota-cabeza"><span class="nota-lineas">L5</span><code class="nota-codigo">60 minutos</code></div><p>La duración, en el mismo gris medio de la frase del encabezado.</p></li><li class="nota" data-lineas="6"><div class="nota-cabeza"><span class="nota-lineas">L6</span><code class="nota-codigo">$45.000</code></div><p>El precio. <code>mt-4</code> lo separa de la duración; <code>text-2xl</code> y negrita lo destacan, en el verde de la marca.</p></li><li class="nota" data-lineas="11"><div class="nota-cabeza"><span class="nota-lineas">L11</span><code class="nota-codigo">export default TarjetaServicio</code></div><p>Para que <code>App</code> la pueda importar.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar TarjetaServicio.jsx</li><li class="out">La página no cambia: falta usarla.</li></ol></div>
+            </article>
+
+            <h3>10.4 · Repetir la tarjeta</h3>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">App.jsx</span><span class="archivo-ruta">agendia-web/src/</span></div>
+              <p class="archivo-intro"><code>App</code> pone la tarjeta debajo del encabezado. Para ver si el componente se puede repetir, la usas dos veces.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">4</span><h3 class="lectura-titulo">Dos tarjetas en el catálogo</h3><p class="lectura-proposito"><b>Necesidad:</b> la tarjeta existe; el catálogo tiene que mostrarla, y más de una vez. <b>Dónde va:</b> agrega el import debajo del encabezado. Después agrega dos <code>&lt;TarjetaServicio /&gt;</code> debajo de <code>&lt;Encabezado /&gt;</code>.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 2–9</span><span class="code-file">App.jsx</span></div></div><pre class="line-numbers" data-start="2"><code class="language-jsx">import TarjetaServicio from './components/TarjetaServicio.jsx'
+
+function App() {
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-8"&gt;
+      &lt;Encabezado /&gt;
+      &lt;TarjetaServicio /&gt;
+      &lt;TarjetaServicio /&gt;</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="2"><div class="nota-cabeza"><span class="nota-lineas">L2</span><code class="nota-codigo">import TarjetaServicio from …</code></div><p>Trae la tarjeta, igual que el encabezado en la línea 1.</p></li><li class="nota" data-lineas="4-7"><div class="nota-cabeza"><span class="nota-lineas">L4–7</span><code class="nota-codigo">App, return, main y Encabezado</code></div><p>Ya estaban.</p></li><li class="nota" data-lineas="8-9"><div class="nota-cabeza"><span class="nota-lineas">L8–9</span><code class="nota-codigo">&lt;TarjetaServicio /&gt; dos veces</code></div><p>React llama dos veces a la función y pinta dos tarjetas, igual que los dos <code>&lt;Libro /&gt;</code> del laboratorio.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar App.jsx</li><li class="out">Huellitas Spa Canino</li><li class="out">Servicios para consentir a tu perro</li><li class="out">Baño completo · 60 minutos · $45.000</li><li class="out">Baño completo · 60 minutos · $45.000</li></ol></div>
+              <p>Dos tarjetas blancas con sombra, una debajo de la otra, y las dos dicen <strong>Baño completo</strong>. El componente se repite, pero siempre con el mismo contenido. Ese es el problema que resuelve el siguiente concepto.</p>
+              <details class="code-reveal" data-archivo="App.jsx"><summary><span><span class="code-reveal-title">App.jsx · como queda al terminar este momento</span><span class="code-reveal-note">14 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">App.jsx</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-jsx">import Encabezado from './components/Encabezado.jsx'
+import TarjetaServicio from './components/TarjetaServicio.jsx'
+
+function App() {
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-8"&gt;
+      &lt;Encabezado /&gt;
+      &lt;TarjetaServicio /&gt;
+      &lt;TarjetaServicio /&gt;
+    &lt;/main&gt;
+  )
+}
+
+export default App</code></pre></div></div></details>
+              <details class="code-reveal" data-archivo="TarjetaServicio.jsx"><summary><span><span class="code-reveal-title">TarjetaServicio.jsx · como queda al terminar este momento</span><span class="code-reveal-note">11 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">TarjetaServicio.jsx</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-jsx">function TarjetaServicio() {
+  return (
+    &lt;article className="rounded-xl bg-white p-6 shadow"&gt;
+      &lt;h2 className="text-xl font-semibold text-slate-800"&gt;Baño completo&lt;/h2&gt;
+      &lt;p className="text-slate-600"&gt;60 minutos&lt;/p&gt;
+      &lt;p className="mt-4 text-2xl font-bold text-teal-700"&gt;$45.000&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}
+
+export default TarjetaServicio</code></pre></div></div></details>
+            </article>
+          </div>
+        </section>
+
+        <section class="section view" id="componentes-limites" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Componente y JSX · límites</span><h2 class="sec-t">No cada etiqueta merece un archivo</h2><p class="sec-s">Se extrae una pieza cuando se repite, tiene responsabilidad propia o hace difícil leer el componente que la contiene.</p></div>
+          <div class="body">
+            <h3>11.1 · Cuándo no usarlo</h3>
+            <p>No conviertas cada etiqueta en un componente. Un componente que envuelve una sola etiqueta usada en un solo lugar agrega un archivo, un import y un nombre más, y no ahorra nada. Se extrae cuando la pieza se repite, cuando el componente que la contiene ya es difícil de leer, o cuando la pieza tiene una responsabilidad que merece nombre (<code>Encabezado</code>).</p>
+
+            <h3>11.2 · Con qué se confunde</h3>
+            <div class="table-wrap"><table class="data-table"><caption>JSX y HTML se parecen, pero no son lo mismo</caption><thead><tr><th></th><th>JSX</th><th>HTML</th></tr></thead><tbody><tr><td>Qué es</td><td>Sintaxis dentro de JavaScript; se traduce a llamadas de función</td><td>El lenguaje de la página</td></tr><tr><td>Atributo de clases</td><td><code>className</code></td><td><code>class</code></td></tr><tr><td>Etiquetas sin contenido</td><td>Siempre se cierran: <code>&lt;img /&gt;</code>, <code>&lt;Libro /&gt;</code></td><td>Pueden quedar abiertas: <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code></td></tr><tr><td>Valores dinámicos</td><td><code>{expresión}</code></td><td>No existen; se necesita JavaScript aparte</td></tr><tr><td>Nombres en mayúscula</td><td>Componentes tuyos</td><td>No significan nada distinto</td></tr></tbody></table></div>
+            <p>El punto donde chocan: escribir <code>class</code> copiando HTML de otro lado. La página funciona, pero la consola del navegador dice <code>Invalid DOM property 'class'. Did you mean 'className'?</code>. Se lee así: React reconoce que quisiste decir <code>className</code> y te pide usar ese nombre.</p>
+            <p>También se confunde <strong>componente</strong> con <strong>elemento</strong>. El componente es la función (<code>Libro</code>); el elemento es lo que se crea cada vez que se usa (<code>&lt;Libro /&gt;</code>). Un componente, muchos elementos.</p>
+
+            <h3>11.3 · Variantes y casos límite</h3>
+            <p><strong>El fragmento <code>&lt;&gt;…&lt;/&gt;</code>.</strong> Si un componente debe devolver dos etiquetas hermanas sin una caja que las envuelva, usa un fragmento: <code>&lt;&gt;</code> y <code>&lt;/&gt;</code> agrupan sin crear ninguna etiqueta en la página. Es lo que sugiere Vite cuando falta el elemento raíz.</p>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Fragmento solo para leer</span></div></div><pre><code class="language-jsx">function Precio() {
+  return (
+    &lt;&gt;
+      &lt;p&gt;Desde&lt;/p&gt;
+      &lt;p&gt;$45.000&lt;/p&gt;
+    &lt;/&gt;
+  )
+}</code></pre></div>
+
+            <h3>11.4 · Errores frecuentes</h3>
+            <div class="cards"><div class="card"><b>Nombre en minúscula</b><p><code>&lt;libro /&gt;</code> no pinta nada y la consola pide que el nombre del componente empiece con mayúscula.</p></div><div class="card"><b>Dos elementos sin raíz</b><p>Vite muestra <code>Adjacent JSX elements must be wrapped in an enclosing tag.</code> Se corrige envolviéndolos en una etiqueta o fragmento.</p></div><div class="card"><b>class en lugar de className</b><p>La página se ve, pero React avisa <code>Invalid DOM property 'class'</code>.</p></div><div class="card"><b>Olvidar export default</b><p>La página queda en blanco y el módulo dice que el archivo no ofrece una exportación llamada <code>default</code>.</p></div></div>
+
+            <h3>11.5 · En un sistema real</h3>
+            <p>Un componente por archivo, con el mismo nombre en <code>PascalCase</code> (cada palabra con mayúscula inicial: <code>TarjetaServicio</code>). Los componentes de interfaz van en <code>components/</code>; las pantallas completas, en <code>pages/</code> (Clase 2). Los componentes pequeños y con una sola responsabilidad son más fáciles de probar y de reutilizar: es el mismo principio de responsabilidad única que separó las carpetas.</p>
+
+            <h3>11.6 · Conexión</h3>
+            <p>Un componente es una función, como las del Módulo 1, que devuelve interfaz en lugar de datos. Resolvió que el catálogo de Valentina tenga piezas con nombre: <code>Encabezado</code> y <code>TarjetaServicio</code>. Pero las dos tarjetas dicen <strong>Baño completo</strong>, porque la función siempre devuelve lo mismo. Una función del Módulo 1 cambiaba su resultado según sus parámetros. Los componentes también tienen parámetros: las props.</p>
+            <div class="socratica"><span class="component-label">Para pensar</span><p class="socratica-q">La aplicación de una aerolínea muestra la lista de vuelos del día. Arriba hay una barra con el logo y el buscador, y cada vuelo aparece en una franja con origen, destino, hora y precio, todas con el mismo diseño. ¿Qué componentes harías y cuál se repite?</p><details class="reveal"><summary>Ver respuesta</summary><div class="reveal-body"><p class="lead-answer">Al menos dos: <code>BarraSuperior</code> (logo y buscador, aparece una vez y tiene responsabilidad propia) y <code>FranjaVuelo</code> (se repite una vez por vuelo). La prueba: al dibujar cajas sobre la pantalla, las franjas se parecen entre sí, así que son copias de un mismo componente.</p></div></details></div>
+          </div>
+        </section>
+
+        <section class="section view" id="props-concepto" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Props · concepto</span><h2 class="sec-t">Mismo molde, otros datos</h2><p class="sec-s">Quien usa el componente decide los valores; el componente los recibe como un objeto y los pinta.</p></div>
+          <div class="body">
+            <h3>12.1 · Para qué existe</h3>
+            <p>El componente <code>Libro</code> del laboratorio siempre dice <strong>Recetas de la abuela, 120 páginas</strong>, porque esos datos están escritos dentro de la función. Puedes usarlo veinte veces, y las veinte copias serán iguales.</p>
+            <p>Podrías crear <code>LibroRecetas</code>, <code>LibroAves</code>, <code>LibroCuentos</code>… pero sería volver al HTML repetido, solo que con otro nombre. Lo que quieres es una sola tarjeta de libro que reciba <strong>qué libro</strong> debe mostrar.</p>
+
+            <h3>12.2 · Qué es</h3>
+            <div class="definicion"><div class="def-tecnica"><span class="component-label">Definición técnica</span><p class="def-termino">Props</p><p>Las props (<em>properties</em>) son los datos que un componente padre le pasa a un componente hijo, escritos como atributos en la etiqueta JSX: <code>&lt;Libro titulo="Guía de aves" paginas={250} /&gt;</code>. React los junta en un objeto y se lo entrega al componente como primer parámetro de su función. Las props son de solo lectura: el hijo las usa, pero no las cambia.</p></div><div class="def-vida"><span class="component-label">Explicación sencilla</span><p>Las props son los parámetros de un componente. Quien lo usa decide los valores, y el componente los pinta.</p><span class="component-label">En la vida real</span><p>Un formulario de pedido de una imprenta de tarjetas. El diseño de la tarjeta es uno solo; lo que cambia en cada pedido es lo que escribe el cliente en las casillas: nombre, cargo, teléfono. La imprenta no cambia lo que el cliente escribió: lo imprime.</p></div></div>
+
+            <h3>12.3 · La estantería recibe datos</h3>
+            <div class="micro-task"><span class="component-label">Para pensar</span><p class="micro-task-q">En el paso 1, <code>Libro</code> va a esperar <code>titulo</code> y <code>paginas</code>, pero <code>App</code> todavía va a usar <code>&lt;Libro /&gt;</code> sin datos. Cuando guardes, ¿qué pasa: la página falla, o se ve algo?</p><details class="micro-reveal"><summary>Comprobar</summary><p class="micro-answer">Se ve, pero incompleto: cada libro muestra solo la palabra “páginas”, sin título y sin número. Una prop que nadie envió vale <code>undefined</code>, y React no pinta nada para <code>undefined</code>. No hay error: el componente simplemente no tiene qué mostrar.</p></details></div>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Editar · Ejemplo</span><span class="archivo-nombre">App.jsx</span><span class="archivo-ruta">ejemplos-react/src/</span></div>
+              <p class="archivo-intro">Este archivo parte de la estantería del concepto anterior y termina en 20 líneas: el mismo <code>Libro</code>, ahora con props, usado con dos libros distintos.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">El libro recibe sus datos</h3><p class="lectura-proposito"><b>Necesidad:</b> <code>Libro</code> tiene el título y las páginas escritos adentro. Para mostrar libros distintos, debe recibirlos. <b>Dónde va:</b> reemplaza la función <code>Libro</code> completa por estas ocho líneas. <code>App</code> no cambia.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–8</span><span class="code-file">App.jsx</span></div></div><pre class="line-numbers" data-start="1"><code class="language-jsx">function Libro({ titulo, paginas }) {
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{titulo}&lt;/h2&gt;
+      &lt;p&gt;{paginas} páginas&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">function Libro({ titulo, paginas })</code></div><p>React llama a cada componente con <strong>un</strong> argumento: un objeto con todas sus props. Las llaves dentro del paréntesis sacan de ese objeto las propiedades <code>titulo</code> y <code>paginas</code> y las guardan en dos variables con esos nombres. Se llama desestructuración. Ya no hace falta <code>const paginas = 120</code>: el dato llega de afuera.</p></li><li class="nota" data-lineas="4"><div class="nota-cabeza"><span class="nota-lineas">L4</span><code class="nota-codigo">&lt;h2&gt;{titulo}&lt;/h2&gt;</code></div><p>Pinta el título recibido. Las llaves evalúan la variable, igual que <code>{paginas}</code> en el concepto anterior.</p></li><li class="nota" data-lineas="5"><div class="nota-cabeza"><span class="nota-lineas">L5</span><code class="nota-codigo">&lt;p&gt;{paginas} páginas&lt;/p&gt;</code></div><p>Igual que antes, pero ahora <code>paginas</code> es la prop.</p></li><li class="nota" data-lineas="2-3,6-8"><div class="nota-cabeza"><span class="nota-lineas">L2–3,6–8</span><code class="nota-codigo">estructura</code></div><p>La estructura no cambia: <code>article</code> como raíz, y los cierres.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar App.jsx</li><li class="out">Mi estantería</li><li class="out">páginas</li><li class="out">páginas</li></ol></div><p>Sin errores en la consola. Los dos libros perdieron el título y el número: <code>App</code> no les está enviando nada.</p>
+
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">Cada libro con sus datos</h3><p class="lectura-proposito"><b>Necesidad:</b> <code>Libro</code> ya sabe recibir datos; falta que <code>App</code> se los dé. <b>Dónde va:</b> reemplaza los dos <code>&lt;Libro /&gt;</code> de <code>App</code> por estas dos líneas.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 14–15</span><span class="code-file">App.jsx</span></div></div><pre class="line-numbers" data-start="14"><code class="language-jsx">      &lt;Libro titulo="Recetas de la abuela" paginas={120} /&gt;
+      &lt;Libro titulo="Guía de aves" paginas={250} /&gt;</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="14"><div class="nota-cabeza"><span class="nota-lineas">L14</span><code class="nota-codigo">titulo="Recetas de la abuela"</code></div><p>Una prop de texto se escribe entre comillas, como un atributo de HTML.</p></li><li class="nota" data-lineas="14"><div class="nota-cabeza"><span class="nota-lineas">L14</span><code class="nota-codigo">paginas={120}</code></div><p>Una prop que no es texto (un número, un booleano, un objeto) va entre llaves: <code>{120}</code> es el número 120. Con comillas, <code>"120"</code> sería un texto.</p></li><li class="nota" data-lineas="15"><div class="nota-cabeza"><span class="nota-lineas">L15</span><code class="nota-codigo">&lt;Libro titulo="Guía de aves" paginas={250} /&gt;</code></div><p>El mismo componente con otros valores. React llama a <code>Libro</code> con <code>{ titulo: "Guía de aves", paginas: 250 }</code>.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar App.jsx</li><li class="out">Mi estantería</li><li class="out">Recetas de la abuela · 120 páginas</li><li class="out">Guía de aves · 250 páginas</li></ol></div>
+              <div class="callout" data-tone="warning"><span class="callout-icon">!</span><div><h3>Quítala y mira</h3><p>En la línea 15 cambia <code>titulo</code> por <code>tituo</code> y guarda. El segundo libro queda sin título y la consola no dice nada. <code>Libro</code> pidió <code>titulo</code>, <code>App</code> envió <code>tituo</code>, y nadie avisa: una prop mal escrita llega como <code>undefined</code>. Corrige el nombre.</p></div></div>
+              <details class="code-reveal" data-archivo="ejemplos/props/App.jsx"><summary><span><span class="code-reveal-title">App.jsx · estantería con props · archivo completo</span><span class="code-reveal-note">20 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">App.jsx</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-jsx">function Libro({ titulo, paginas }) {
+  return (
+    &lt;article&gt;
+      &lt;h2&gt;{titulo}&lt;/h2&gt;
+      &lt;p&gt;{paginas} páginas&lt;/p&gt;
+    &lt;/article&gt;
+  )
+}
+
+function App() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;Mi estantería&lt;/h1&gt;
+      &lt;Libro titulo="Recetas de la abuela" paginas={120} /&gt;
+      &lt;Libro titulo="Guía de aves" paginas={250} /&gt;
+    &lt;/main&gt;
+  )
+}
+
+export default App</code></pre></div></div></details>
+            </article>
+          </div>
+        </section>
+
+        <section class="section view" id="props-dentro" data-accent="1" data-layout="canvas" data-escena="concepto" hidden>
+          <div class="sec-head"><span class="sec-n">Props · concepto</span><h2 class="sec-t">Los datos viajan del padre al hijo</h2><p class="sec-s">Una etiqueta JSX se convierte en una llamada con un objeto; el componente desestructura ese objeto y pinta sus valores.</p></div>
+          <div class="body">
+            <figure class="figura"><div class="figura-stage"><img src="img/props-flujo-padre-hijo.png" alt="Un paquete con cuatro datos viaja en una sola dirección hacia un molde de tarjeta y llena sus cuatro espacios"></div><figcaption>El padre envía un paquete de datos; el hijo usa cada valor en su lugar sin devolver ni cambiar el paquete.<span class="figura-credito">Ilustración original creada para esta clase.</span></figcaption></figure>
+            <h3>13.1 · Cómo funciona por dentro</h3>
+            <p>Abre otra vez <code>http://localhost:5173/src/App.jsx</code>. Los atributos de cada <code>&lt;Libro … /&gt;</code> se tradujeron así:</p>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Traducción de props</span></div></div><pre><code class="language-plaintext">&lt;Libro titulo="Recetas de la abuela" paginas={120} /&gt;
+↓
+_jsxDEV(Libro, { titulo: "Recetas de la abuela", paginas: 120 })</code></pre></div>
+            <p>El segundo argumento es un objeto con una propiedad por atributo. Cuando React pinta, llama a la función con ese objeto:</p>
+            <div class="papel"><p><code>React llama Libro({ titulo: "Recetas de la abuela", paginas: 120 })</code><br>desestructuración → <code>titulo = "Recetas de la abuela"</code>, <code>paginas = 120</code><br>devuelve <code>article</code>: <code>h2</code> “Recetas de la abuela”, <code>p</code> “120 páginas”</p><p><code>React llama Libro({ titulo: "Guía de aves", paginas: 250 })</code><br>desestructuración → <code>titulo = "Guía de aves"</code>, <code>paginas = 250</code><br>devuelve <code>article</code>: <code>h2</code> “Guía de aves”, <code>p</code> “250 páginas”</p></div>
+            <p>Es una llamada de función con un objeto como argumento, nada más. Con el error de tipeo del <strong>Quítala y mira</strong>, la llamada fue <code>Libro({ tituo: "Guía de aves", paginas: 250 })</code>: el objeto no tenía <code>titulo</code>, la variable quedó en <code>undefined</code> y el <code>h2</code> salió vacío.</p>
+
+            <h3>13.2 · Cómo reconocerlo</h3>
+            <p>Hazte esta pregunta: <strong>¿las copias de este componente tienen la misma forma pero distinto contenido?</strong> Si la estructura es igual y cambian los datos (el título, el precio, la foto), lo que cambia son props.</p>
+            <p>La segunda pregunta decide qué es prop y qué no: <strong>¿quién conoce este dato?</strong> Si lo conoce el que usa el componente (la lista sabe qué libro va en cada lugar), es prop. Si es igual en todas las copias (el texto “páginas”), va escrito dentro del componente.</p>
+
+            <h3>13.3 · La misma idea en otros negocios</h3>
+            <div class="table-wrap"><table class="data-table"><caption>Mismo componente, datos distintos</caption><thead><tr><th>Negocio</th><th>Componente</th><th>Props</th><th>Lo fijo</th></tr></thead><tbody><tr><td>Tienda en línea</td><td><code>TarjetaProducto</code></td><td>foto, nombre, precio, ¿agotado?</td><td>Diseño de la tarjeta, botón “Agregar”</td></tr><tr><td>Banco</td><td><code>FilaMovimiento</code></td><td>fecha, descripción, valor, tipo</td><td>Formato de la fila, color según el tipo</td></tr><tr><td>Colegio</td><td><code>TarjetaEstudiante</code></td><td>nombre, grado, foto</td><td>Diseño del carné</td></tr><tr><td>Imprenta de tarjetas (sin software)</td><td>El diseño de la tarjeta</td><td>Nombre, cargo y teléfono</td><td>Logo, colores, tipografía</td></tr></tbody></table></div>
+            <p>En el banco, el extracto del mes puede tener doscientos movimientos y todos se pintan con <code>FilaMovimiento</code>. El componente decide el formato (fecha a la izquierda, valor a la derecha, rojo si es un gasto); cada fila recibe por props su fecha, su descripción, su valor y su tipo. Si el banco cambia el diseño de la fila, se cambia un archivo y los doscientos movimientos se ven nuevos.</p>
+          </div>
+        </section>
+
+        <section class="section view" id="props-tarjeta" data-accent="1" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Props · aplicación</span><h2 class="sec-t">La tarjeta recibe un servicio completo</h2><p class="sec-s">Los datos de prueba conservan la misma forma que <code>GET /api/servicios</code>; la tarjeta recibe el objeto y decide cómo mostrarlo.</p></div>
+          <div class="body">
+            <h3>14.1 · Crear el catálogo de prueba</h3>
+            <p>Valentina pidió ver todo el catálogo, con el Spa relajante marcado como pausado. La aplicación crece en tres partes: primero la tarjeta recibe un servicio, después la lista pinta todos los servicios y al final la tarjeta distingue el servicio pausado.</p>
+            <article class="archivo">
+              <div class="archivo-ficha" data-tipo="apoyo"><span class="archivo-accion">Crear · Apoyo</span><span class="archivo-nombre">servicios.js</span><span class="archivo-ruta">agendia-web/src/data/</span></div>
+              <p class="archivo-intro">Son los servicios de Huellitas con la misma forma que responde <code>GET /api/servicios</code>, escritos a mano mientras la interfaz no habla con la API. Crea la carpeta <code>src/data/</code> y dentro el archivo <code>servicios.js</code>. Es <code>.js</code> y no <code>.jsx</code> porque no tiene etiquetas.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">El catálogo de prueba</h3><p class="lectura-proposito">Una copia con forma de API permite construir hoy y reemplazar mañana solo la fuente de los datos.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–8</span><span class="code-file">servicios.js</span></div></div><pre class="line-numbers" data-start="1"><code class="language-javascript">// Datos de prueba con la misma forma que responde GET /api/servicios.
+// En la Clase 2 los reemplaza la respuesta real de agendia-api.
+export const servicios = [
+  { id: 1, nombre: 'Baño completo', duracionMin: 60, precio: 45000, activo: true },
+  { id: 2, nombre: 'Corte de raza', duracionMin: 90, precio: 65000, activo: true },
+  { id: 3, nombre: 'Spa relajante', duracionMin: 120, precio: 85000, activo: false },
+  { id: 4, nombre: 'Corte de uñas', duracionMin: 20, precio: 15000, activo: true },
+]</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="1-2"><div class="nota-cabeza"><span class="nota-lineas">L1–2</span><code class="nota-codigo">comentarios</code></div><p>Dejan escrito por qué existe el archivo y cuándo se va: quien lo abra sabe que son datos de mentiras con forma de verdad.</p></li><li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">export const servicios = [</code></div><p>Exporta un arreglo con nombre (<code>servicios</code>), no por defecto. Por eso quien lo use lo importará con llaves: <code>import { servicios } from …</code>. Es exportación con nombre porque un archivo de datos puede crecer con más listas.</p></li><li class="nota" data-lineas="4-7"><div class="nota-cabeza"><span class="nota-lineas">L4–7</span><code class="nota-codigo">un objeto por servicio</code></div><p>Los mismos nombres, duraciones y precios del seed del Módulo 1, y los mismos nombres de campos que la API (<code>id</code>, <code>nombre</code>, <code>duracionMin</code>, <code>precio</code>, <code>activo</code>). El precio va como número entero en pesos, sin puntos, porque es un dato, no un texto para mostrar.</p></li><li class="nota" data-lineas="6"><div class="nota-cabeza"><span class="nota-lineas">L6</span><code class="nota-codigo">activo: false</code></div><p>El Spa relajante está pausado, como pidió Valentina. En la API, <code>activo</code> es el campo que permite pausar un servicio sin borrarlo.</p></li><li class="nota" data-lineas="8"><div class="nota-cabeza"><span class="nota-lineas">L8</span><code class="nota-codigo">]</code></div><p>Cierra el arreglo.</p></li></ol>
+              </div></div>
+              <p><strong>Pruébalo:</strong> la página no cambia: nadie importa este archivo todavía.</p>
+              <details class="code-reveal" data-archivo="servicios.js"><summary><span><span class="code-reveal-title">servicios.js · archivo completo</span><span class="code-reveal-note">8 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">servicios.js</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-javascript">// Datos de prueba con la misma forma que responde GET /api/servicios.
+// En la Clase 2 los reemplaza la respuesta real de agendia-api.
+export const servicios = [
+  { id: 1, nombre: 'Baño completo', duracionMin: 60, precio: 45000, activo: true },
+  { id: 2, nombre: 'Corte de raza', duracionMin: 90, precio: 65000, activo: true },
+  { id: 3, nombre: 'Spa relajante', duracionMin: 120, precio: 85000, activo: false },
+  { id: 4, nombre: 'Corte de uñas', duracionMin: 20, precio: 15000, activo: true },
+]</code></pre></div></div></details>
+            </article>
+
+            <h3>14.2 · La tarjeta recibe el objeto</h3>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">TarjetaServicio.jsx</span><span class="archivo-ruta">agendia-web/src/components/</span></div>
+              <p class="archivo-intro">La tarjeta deja de tener el Baño completo escrito adentro y pasa a recibir un objeto <code>servicio</code>, igual que <code>Libro</code> recibía su título. Este archivo se edita en tres momentos de la Aplicación: hoy aprende a recibir, después a formatear el precio y al final a marcar el servicio pausado.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">1</span><h3 class="lectura-titulo">La tarjeta recibe un servicio</h3><p class="lectura-proposito"><b>Necesidad:</b> las dos tarjetas dicen Baño completo porque los datos están escritos dentro del componente. <b>Dónde va:</b> agrega <code>{ servicio }</code> dentro de los paréntesis. Reemplaza los textos fijos por las llaves con el dato.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–6</span><span class="code-file">TarjetaServicio.jsx</span></div></div><pre class="line-numbers" data-start="1"><code class="language-jsx">function TarjetaServicio({ servicio }) {
+  return (
+    &lt;article className="rounded-xl bg-white p-6 shadow"&gt;
+      &lt;h2 className="text-xl font-semibold text-slate-800"&gt;{servicio.nombre}&lt;/h2&gt;
+      &lt;p className="text-slate-600"&gt;{servicio.duracionMin} minutos&lt;/p&gt;
+      &lt;p className="mt-4 text-2xl font-bold text-teal-700"&gt;${servicio.precio}&lt;/p&gt;</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">function TarjetaServicio({ servicio })</code></div><p>La tarjeta espera <strong>una</strong> prop llamada <code>servicio</code>, que será un objeto completo de <code>servicios.js</code>. Es la desestructuración de <code>Libro</code>, con una sola propiedad. Se recibe el objeto entero porque los datos de un servicio viajan juntos desde la API; separarlos en cuatro props obligaría a quien use la tarjeta a desarmarlo.</p></li><li class="nota" data-lineas="4"><div class="nota-cabeza"><span class="nota-lineas">L4</span><code class="nota-codigo">{servicio.nombre}</code></div><p>Lee la propiedad <code>nombre</code> del objeto con el punto, como en cualquier objeto de JavaScript.</p></li><li class="nota" data-lineas="5"><div class="nota-cabeza"><span class="nota-lineas">L5</span><code class="nota-codigo">{servicio.duracionMin} minutos</code></div><p>La duración llega como número; el texto “ minutos” queda fijo porque es igual en todas las tarjetas.</p></li><li class="nota" data-lineas="6"><div class="nota-cabeza"><span class="nota-lineas">L6</span><code class="nota-codigo">${servicio.precio}</code></div><p>El primer <code>$</code> es texto normal (el signo de pesos). Lo que sigue, <code>{servicio.precio}</code>, son las llaves de JSX. No es la sintaxis <code>${}</code> de las plantillas de texto de JavaScript: aquí el <code>$</code> se pinta tal cual.</p></li></ol>
+              </div></div>
+              <div class="callout" data-tone="danger"><span class="callout-icon">!</span><div><h3>Pruébalo · error esperado</h3><p>La página queda en blanco. La consola dice <code>Uncaught TypeError: Cannot read properties of undefined (reading 'nombre')</code>, y debajo, <code>An error occurred in the &lt;TarjetaServicio&gt; component</code>. Dentro de <code>TarjetaServicio</code>, el código intentó leer <code>nombre</code> de algo que vale <code>undefined</code>. Ese algo es <code>servicio</code>: <code>App</code> sigue usando <code>&lt;TarjetaServicio /&gt;</code> sin props.</p></div></div>
+            </article>
+
+            <h3>14.3 · App entrega dos servicios</h3>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">App.jsx</span><span class="archivo-ruta">agendia-web/src/</span></div>
+              <p class="archivo-intro"><code>App</code> es quien conoce los datos: importa el catálogo de prueba y le entrega a cada tarjeta su servicio.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">2</span><h3 class="lectura-titulo">Cada tarjeta recibe su servicio</h3><p class="lectura-proposito"><b>Necesidad:</b> la tarjeta espera un <code>servicio</code> y nadie se lo envía. <b>Dónde va:</b> agrega el import debajo de <code>TarjetaServicio</code> y cambia las dos etiquetas para pasar los primeros objetos del arreglo.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 3–10</span><span class="code-file">App.jsx</span></div></div><pre class="line-numbers" data-start="3"><code class="language-jsx">import { servicios } from './data/servicios.js'
+
+function App() {
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-8"&gt;
+      &lt;Encabezado /&gt;
+      &lt;TarjetaServicio servicio={servicios[0]} /&gt;
+      &lt;TarjetaServicio servicio={servicios[1]} /&gt;</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">import { servicios } from './data/servicios.js'</code></div><p>Trae el arreglo. Con llaves, porque <code>servicios.js</code> lo exporta con nombre.</p></li><li class="nota" data-lineas="5-8"><div class="nota-cabeza"><span class="nota-lineas">L5–8</span><code class="nota-codigo">App, return, main y Encabezado</code></div><p>Ya estaban.</p></li><li class="nota" data-lineas="9"><div class="nota-cabeza"><span class="nota-lineas">L9</span><code class="nota-codigo">servicio={servicios[0]}</code></div><p>Pasa como prop el primer objeto del arreglo (la posición 0, el Baño completo). Va entre llaves porque es un objeto, no un texto.</p></li><li class="nota" data-lineas="10"><div class="nota-cabeza"><span class="nota-lineas">L10</span><code class="nota-codigo">servicio={servicios[1]}</code></div><p>La misma tarjeta con el segundo objeto, el Corte de raza.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar App.jsx</li><li class="out">Baño completo · 60 minutos · $45000</li><li class="out">Corte de raza · 90 minutos · $65000</li></ol></div><p>Las tarjetas ya son distintas. Pero el precio se ve <strong>$45000</strong>: un número tal cual, sin el punto de miles que Valentina usa en su lista de precios.</p>
+            </article>
+
+            <h3>14.4 · Formatear el precio</h3>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">TarjetaServicio.jsx</span><span class="archivo-ruta">agendia-web/src/components/</span></div>
+              <p class="archivo-intro">El precio se recibe como número, que es lo correcto para un dato. Mostrarlo con puntos de miles es trabajo de la tarjeta, que es la que sabe cómo se ve.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">3</span><h3 class="lectura-titulo">El precio con puntos de miles</h3><p class="lectura-proposito"><b>Necesidad:</b> <code>$45000</code> es difícil de leer; en Colombia se escribe <code>$45.000</code>. <b>Dónde va:</b> agrega la constante debajo de la firma y cambia <code>{servicio.precio}</code> por <code>{precio}</code>.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 2–8</span><span class="code-file">TarjetaServicio.jsx</span></div></div><pre class="line-numbers" data-start="2"><code class="language-jsx">  const precio = servicio.precio.toLocaleString('es-CO')
+
+  return (
+    &lt;article className="rounded-xl bg-white p-6 shadow"&gt;
+      &lt;h2 className="text-xl font-semibold text-slate-800"&gt;{servicio.nombre}&lt;/h2&gt;
+      &lt;p className="text-slate-600"&gt;{servicio.duracionMin} minutos&lt;/p&gt;
+      &lt;p className="mt-4 text-2xl font-bold text-teal-700"&gt;${precio}&lt;/p&gt;</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="2"><div class="nota-cabeza"><span class="nota-lineas">L2</span><code class="nota-codigo">toLocaleString('es-CO')</code></div><p><code>toLocaleString</code> es un método de los números en JavaScript que los convierte en texto con el formato de un país. <code>'es-CO'</code> es el código de español de Colombia, que separa los miles con punto: <code>45000</code> se vuelve <code>"45.000"</code>. Se calcula antes del <code>return</code> porque es JavaScript normal, igual que <code>const paginas</code> en el laboratorio.</p></li><li class="nota" data-lineas="4-7"><div class="nota-cabeza"><span class="nota-lineas">L4–7</span><code class="nota-codigo">estructura existente</code></div><p>Ya estaban.</p></li><li class="nota" data-lineas="8"><div class="nota-cabeza"><span class="nota-lineas">L8</span><code class="nota-codigo">${precio}</code></div><p>Pinta el texto ya formateado. El <code>servicio.precio</code> original sigue siendo un número por si algún día hay que sumarlo.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar TarjetaServicio.jsx</li><li class="out">Baño completo · 60 minutos · $45.000</li><li class="out">Corte de raza · 90 minutos · $65.000</li></ol></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section view" id="props-lista" data-accent="1" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Props · aplicación</span><h2 class="sec-t">Una tarjeta por cada elemento</h2><p class="sec-s">La cantidad de tarjetas depende del arreglo, no de cuántas etiquetas escribió alguien.</p></div>
+          <div class="body">
+            <h3>15.1 · Crear ListaServicios</h3>
+            <p>Hay dos tarjetas porque en <code>App</code> escribiste dos. Huellitas tiene cuatro servicios y Valentina quiere llegar a doce. Escribir <code>servicios[2]</code>, <code>servicios[3]</code>… a mano es el mismo problema del HTML repetido, ahora en otra parte. Lo que hace falta es <strong>una tarjeta por cada servicio del arreglo</strong>, cuantos sean.</p>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Crear</span><span class="archivo-nombre">ListaServicios.jsx</span><span class="archivo-ruta">agendia-web/src/components/</span></div>
+              <p class="archivo-intro"><code>ListaServicios</code> recibe el arreglo completo por props y pinta una <code>TarjetaServicio</code> por cada elemento. Así <code>App</code> no necesita saber cuántos servicios hay. En <code>components</code>, <strong>New File</strong> → <code>ListaServicios.jsx</code>.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">4</span><h3 class="lectura-titulo">Una tarjeta por cada servicio</h3><p class="lectura-proposito"><b>Necesidad:</b> que la cantidad de tarjetas dependa de los datos, no de cuántas etiquetas escribió alguien. <b>Dónde va:</b> en <code>src/components/ListaServicios.jsx</code>, archivo nuevo y vacío.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 1–13</span><span class="code-file">ListaServicios.jsx</span></div></div><pre class="line-numbers" data-start="1"><code class="language-jsx">import TarjetaServicio from './TarjetaServicio.jsx'
+
+function ListaServicios({ servicios }) {
+  return (
+    &lt;section className="grid gap-6 sm:grid-cols-2"&gt;
+      {servicios.map((servicio) =&gt; (
+        &lt;TarjetaServicio key={servicio.id} servicio={servicio} /&gt;
+      ))}
+    &lt;/section&gt;
+  )
+}
+
+export default ListaServicios</code></pre></div>
+                <ol class="notas">
+                  <li class="nota" data-lineas="1"><div class="nota-cabeza"><span class="nota-lineas">L1</span><code class="nota-codigo">import TarjetaServicio from './TarjetaServicio.jsx'</code></div><p>La lista usa la tarjeta. La ruta es <code>./</code> porque los dos archivos están en la misma carpeta, <code>components/</code>.</p></li>
+                  <li class="nota" data-lineas="3"><div class="nota-cabeza"><span class="nota-lineas">L3</span><code class="nota-codigo">function ListaServicios({ servicios })</code></div><p>Recibe por props el arreglo completo. Una prop puede ser cualquier valor de JavaScript: texto, número, objeto o, como aquí, un arreglo.</p></li>
+                  <li class="nota" data-lineas="5"><div class="nota-cabeza"><span class="nota-lineas">L5</span><code class="nota-codigo">&lt;section className="grid gap-6 sm:grid-cols-2"&gt;</code></div><p><code>section</code> agrupa el catálogo. <code>grid</code> acomoda los hijos en una cuadrícula; <code>gap-6</code> deja 1,5 rem entre tarjetas; <code>sm:grid-cols-2</code> pone dos columnas cuando la pantalla mide 640 px o más (una tablet), y una sola columna en un celular. El prefijo <code>sm:</code> significa “desde el tamaño pequeño en adelante”.</p></li>
+                  <li class="nota" data-lineas="6"><div class="nota-cabeza"><span class="nota-lineas">L6</span><code class="nota-codigo">{servicios.map((servicio) =&gt; (</code></div><p><code>map</code> es el método de los arreglos que recorre cada elemento y devuelve un arreglo nuevo con lo que retorne la función. Aquí, por cada objeto <code>servicio</code>, devuelve una <code>TarjetaServicio</code>. Va entre llaves porque es JavaScript dentro del JSX, y React pinta el arreglo resultante como una lista de elementos.</p></li>
+                  <li class="nota" data-lineas="7"><div class="nota-cabeza"><span class="nota-lineas">L7</span><code class="nota-codigo">key={servicio.id}</code></div><p><code>key</code> es una prop especial que React exige en los elementos de una lista: un valor único y estable por elemento, para saber cuál es cuál cuando la lista cambia. El <code>id</code> del servicio es perfecto: no se repite y no cambia. La tarjeta no recibe <code>key</code> como prop; React la usa por dentro.</p></li>
+                  <li class="nota" data-lineas="7"><div class="nota-cabeza"><span class="nota-lineas">L7</span><code class="nota-codigo">servicio={servicio}</code></div><p>La prop que espera <code>TarjetaServicio</code>: el objeto del turno.</p></li>
+                  <li class="nota" data-lineas="8"><div class="nota-cabeza"><span class="nota-lineas">L8</span><code class="nota-codigo">))}</code></div><p>Cierra el paréntesis del JSX devuelto, el de <code>map</code> y la llave de JavaScript.</p></li>
+                  <li class="nota" data-lineas="13"><div class="nota-cabeza"><span class="nota-lineas">L13</span><code class="nota-codigo">export default ListaServicios</code></div><p>Para que <code>App</code> la importe.</p></li>
+                </ol>
+              </div></div>
+              <p><strong>Pruébalo:</strong> la página no cambia: <code>App</code> todavía pinta sus dos tarjetas a mano.</p>
+              <details class="code-reveal" data-archivo="ListaServicios.jsx"><summary><span><span class="code-reveal-title">ListaServicios.jsx · archivo completo</span><span class="code-reveal-note">13 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Crear</span><span class="code-file">ListaServicios.jsx</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-jsx">import TarjetaServicio from './TarjetaServicio.jsx'
+
+function ListaServicios({ servicios }) {
+  return (
+    &lt;section className="grid gap-6 sm:grid-cols-2"&gt;
+      {servicios.map((servicio) =&gt; (
+        &lt;TarjetaServicio key={servicio.id} servicio={servicio} /&gt;
+      ))}
+    &lt;/section&gt;
+  )
+}
+
+export default ListaServicios</code></pre></div></div></details>
+            </article>
+
+            <h3>15.2 · App entrega el catálogo</h3>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">App.jsx</span><span class="archivo-ruta">agendia-web/src/</span></div>
+              <p class="archivo-intro"><code>App</code> deja de pintar tarjetas a mano: le entrega el arreglo completo a <code>ListaServicios</code>.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">5</span><h3 class="lectura-titulo">App entrega el catálogo completo</h3><p class="lectura-proposito"><b>Necesidad:</b> <code>App</code> pinta dos tarjetas escritas a mano y existe una lista que pinta todas. <b>Dónde va:</b> cambia el import de <code>TarjetaServicio</code> por el de <code>ListaServicios</code>. Después reemplaza las dos tarjetas por una lista.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 2–9</span><span class="code-file">App.jsx</span></div></div><pre class="line-numbers" data-start="2"><code class="language-jsx">import ListaServicios from './components/ListaServicios.jsx'
+import { servicios } from './data/servicios.js'
+
+function App() {
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-8"&gt;
+      &lt;Encabezado /&gt;
+      &lt;ListaServicios servicios={servicios} /&gt;</code></pre></div>
+                <ol class="notas"><li class="nota" data-lineas="2"><div class="nota-cabeza"><span class="nota-lineas">L2</span><code class="nota-codigo">import ListaServicios from …</code></div><p><code>App</code> ya no usa <code>TarjetaServicio</code> directamente: ahora la usa la lista. Un import que no se usa se borra.</p></li><li class="nota" data-lineas="3-8"><div class="nota-cabeza"><span class="nota-lineas">L3–8</span><code class="nota-codigo">datos y estructura existente</code></div><p>Ya estaban.</p></li><li class="nota" data-lineas="9"><div class="nota-cabeza"><span class="nota-lineas">L9</span><code class="nota-codigo">&lt;ListaServicios servicios={servicios} /&gt;</code></div><p>Le pasa el arreglo entero, entre llaves porque no es texto. El nombre de la prop (<code>servicios</code>) es el que espera la firma de <code>ListaServicios</code>.</p></li></ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar App.jsx</li><li class="out">Baño completo · 60 minutos · $45.000</li><li class="out">Corte de raza · 90 minutos · $65.000</li><li class="out">Spa relajante · 120 minutos · $85.000</li><li class="out">Corte de uñas · 20 minutos · $15.000</li></ol></div>
+              <p>Cuatro tarjetas, en dos columnas si la ventana es ancha. Agregar un quinto servicio a <code>servicios.js</code> agrega una tarjeta sin tocar ningún componente.</p>
+              <div class="callout" data-tone="warning"><span class="callout-icon">!</span><div><h3>Quítala y mira</h3><p>En <code>ListaServicios.jsx</code>, borra <code>key={servicio.id}</code> y recarga la página. Se ve igual, pero la consola dice <code>Each child in a list should have a unique "key" prop.</code> y <code>Check the render method of 'ListaServicios'.</code> React no tiene cómo distinguir una tarjeta de otra. Hoy no se nota porque la lista no cambia; en la Clase 2 sí cambiará. Vuelve a escribir la <code>key</code>.</p></div></div>
+              <details class="code-reveal" data-archivo="App.jsx"><summary><span><span class="code-reveal-title">App.jsx · como queda al terminar este momento</span><span class="code-reveal-note">14 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">App.jsx</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-jsx">import Encabezado from './components/Encabezado.jsx'
+import ListaServicios from './components/ListaServicios.jsx'
+import { servicios } from './data/servicios.js'
+
+function App() {
+  return (
+    &lt;main className="min-h-screen bg-slate-50 p-8"&gt;
+      &lt;Encabezado /&gt;
+      &lt;ListaServicios servicios={servicios} /&gt;
+    &lt;/main&gt;
+  )
+}
+
+export default App</code></pre></div></div></details>
+            </article>
+          </div>
+        </section>
+
+        <section class="section view" id="props-pausado" data-accent="2" data-layout="canvas" data-escena="construccion" hidden>
+          <div class="sec-head"><span class="sec-n">Props · aplicación</span><h2 class="sec-t">El servicio pausado se nota</h2><p class="sec-s">El dato <code>activo</code> ya existe; la tarjeta lo usa para decidir qué mostrar.</p></div>
+          <div class="body">
+            <p>Valentina pidió que el Spa relajante, pausado mientras arreglan la tina, <strong>se note</strong>. Hoy su tarjeta muestra <strong>$85.000</strong> como cualquier otra, y una clienta podría pedirlo.</p>
+            <article class="archivo">
+              <div class="archivo-ficha"><span class="archivo-accion">Editar</span><span class="archivo-nombre">TarjetaServicio.jsx</span><span class="archivo-ruta">agendia-web/src/components/</span></div>
+              <p class="archivo-intro">La tarjeta decide, según <code>servicio.activo</code>, si muestra el precio o el aviso de que no está disponible.</p>
+              <div class="lectura"><div class="lectura-head"><span class="lectura-num">6</span><h3 class="lectura-titulo">Precio o aviso, según el servicio</h3><p class="lectura-proposito"><b>Necesidad:</b> el servicio pausado muestra precio como si se pudiera reservar. <b>Dónde va:</b> reemplaza la línea del precio por estas cinco líneas.</p></div><div class="lectura-cuerpo">
+                <div class="code-block" data-role="fragment"><div class="code-head"><div><span class="code-context">Líneas 8–12</span><span class="code-file">TarjetaServicio.jsx</span></div></div><pre class="line-numbers" data-start="8"><code class="language-jsx">      {servicio.activo ? (
+        &lt;p className="mt-4 text-2xl font-bold text-teal-700"&gt;${precio}&lt;/p&gt;
+      ) : (
+        &lt;p className="mt-4 font-semibold text-rose-600"&gt;No disponible por ahora&lt;/p&gt;
+      )}</code></pre></div>
+                <ol class="notas">
+                  <li class="nota" data-lineas="8"><div class="nota-cabeza"><span class="nota-lineas">L8</span><code class="nota-codigo">{servicio.activo ? (</code></div><p>Las llaves abren JavaScript, y el operador ternario (<code>condición ? si sí : si no</code>) elige entre dos valores. Si <code>servicio.activo</code> es <code>true</code>, devuelve lo que va después del <code>?</code>. Se usa el ternario y no un <code>if</code> porque dentro de las llaves solo caben expresiones.</p></li>
+                  <li class="nota" data-lineas="9"><div class="nota-cabeza"><span class="nota-lineas">L9</span><code class="nota-codigo">el &lt;p&gt; del precio</code></div><p>La misma línea que había antes, ahora como primera opción.</p></li>
+                  <li class="nota" data-lineas="10"><div class="nota-cabeza"><span class="nota-lineas">L10</span><code class="nota-codigo">) : (</code></div><p>Cierra la primera opción y abre la segunda: lo que se pinta si <code>activo</code> es <code>false</code>.</p></li>
+                  <li class="nota" data-lineas="11"><div class="nota-cabeza"><span class="nota-lineas">L11</span><code class="nota-codigo">No disponible por ahora</code></div><p>El aviso, más pequeño que el precio y en <code>text-rose-600</code>. Conserva <code>mt-4</code> para quedar en el mismo lugar que el precio.</p></li>
+                  <li class="nota" data-lineas="12"><div class="nota-cabeza"><span class="nota-lineas">L12</span><code class="nota-codigo">)}</code></div><p>Cierra la segunda opción y la llave de JavaScript.</p></li>
+                </ol>
+              </div></div>
+              <div class="consola"><div class="consola-head">Pruébalo</div><ol><li class="in">guardar TarjetaServicio.jsx</li><li class="out">Baño completo · 60 minutos · $45.000</li><li class="out">Corte de raza · 90 minutos · $65.000</li><li class="out">Spa relajante · 120 minutos · No disponible por ahora</li><li class="out">Corte de uñas · 20 minutos · $15.000</li></ol></div>
+              <p>Cuando la tina esté arreglada, Valentina cambia <code>activo</code> a <code>true</code> y la tarjeta vuelve a mostrar el precio, sin tocar el componente.</p>
+              <details class="code-reveal" data-archivo="TarjetaServicio.jsx"><summary><span><span class="code-reveal-title">TarjetaServicio.jsx · versión final</span><span class="code-reveal-note">17 líneas · listo para copiar</span></span></summary><div class="code-reveal-body"><div class="code-block"><div class="code-head"><div><span class="code-context">Editar</span><span class="code-file">TarjetaServicio.jsx</span></div><button class="copy-btn" type="button">Copiar archivo</button></div><pre class="line-numbers"><code class="language-jsx">function TarjetaServicio({ servicio }) {
+  const precio = servicio.precio.toLocaleString('es-CO')
+
+  return (
+    &lt;article className="rounded-xl bg-white p-6 shadow"&gt;
+      &lt;h2 className="text-xl font-semibold text-slate-800"&gt;{servicio.nombre}&lt;/h2&gt;
+      &lt;p className="text-slate-600"&gt;{servicio.duracionMin} minutos&lt;/p&gt;
+      {servicio.activo ? (
+        &lt;p className="mt-4 text-2xl font-bold text-teal-700"&gt;${precio}&lt;/p&gt;
+      ) : (
+        &lt;p className="mt-4 font-semibold text-rose-600"&gt;No disponible por ahora&lt;/p&gt;
+      )}
+    &lt;/article&gt;
+  )
+}
+
+export default TarjetaServicio</code></pre></div></div></details>
+            </article>
+
+            <article class="momento-ia"><div class="momento-ia-head"><h3 class="momento-ia-titulo">Revisor</h3><span class="ia-nivel">Nivel 1</span><span class="ia-herramienta">Chat de Cursor · modo Ask</span></div><div class="momento-ia-body">
+              <p class="ia-porque"><strong>Qué razonas primero tú:</strong> antes de preguntar, escribe en un comentario o en una nota qué hace <code>ListaServicios</code> y por qué lleva <code>key</code>. Después compara con lo que diga Cursor.</p>
+              <div class="code-block" data-tipo="prompt"><div class="code-head"><div><span class="code-context">Prompt sugerido</span></div><button class="copy-btn" type="button">Copiar</button></div><pre><code class="language-text">Estoy aprendiendo React (es mi primera clase). Tengo un catálogo con tres componentes: ListaServicios, TarjetaServicio y Encabezado, y App que los une. Revisa @ListaServicios.jsx y @TarjetaServicio.jsx. Dime si hay errores o malas prácticas, explicando cada uno en una o dos frases. No reescribas los archivos ni me des el código corregido: solo señala qué revisar y por qué. Usa solo lo que se ve en una primera clase: componentes, JSX, props, map y key.</code></pre></div>
+              <div class="ia-grid"><div><span class="component-label">Cómo validar la respuesta</span><p>Por cada observación, ubica la línea exacta que menciona. Si sugiere algo que no has visto (<code>useState</code>, <code>useMemo</code>, <code>PropTypes</code>, TypeScript), anótalo como pregunta para la clase y no lo apliques. Si sugiere un cambio, pruébalo en el navegador y revisa que la consola siga limpia.</p></div><div class="ia-no-delega"><span class="component-label">Qué NO se delega</span><p>Qué datos recibe cada componente, qué es fijo y qué es prop, y qué ve la recepcionista cuando un servicio está pausado. Eso lo decidiste tú con lo que pidió Valentina.</p></div></div>
+            </div></article>
+          </div>
+        </section>
+
+        <section class="section view" id="props-limites" data-accent="3" data-layout="canvas" data-escena="limites" hidden>
+          <div class="sec-head"><span class="sec-n">Props · límites</span><h2 class="sec-t">Las props llegan; el hijo no las cambia</h2><p class="sec-s">Son ideales para lo que el padre sabe y el hijo necesita para pintarse.</p></div>
+          <div class="body">
+            <h3>Cuándo no usar props</h3>
+            <p>Las props no sirven para datos que cambian dentro del componente por una acción de la persona —un clic o lo que escribe en un campo—: para eso existe el <strong>estado</strong>. Tampoco son cómodas para datos que necesita casi toda la aplicación, como quién inició sesión: pasarlos por cinco niveles es engorroso y para eso existe el contexto.</p>
+            <div class="table-wrap"><table><thead><tr><th></th><th>Props</th><th>Estado (Clase 2)</th></tr></thead><tbody><tr><td>Quién lo decide</td><td>El componente padre</td><td>El mismo componente</td></tr><tr><td>¿El componente puede cambiarlo?</td><td>No: solo lectura</td><td>Sí, con su función <code>set…</code></td></tr><tr><td>Ejemplo en Agendia</td><td>El <code>servicio</code> que recibe la tarjeta</td><td>Si la lista está “cargando” mientras llega la API</td></tr><tr><td>Analogía</td><td>Los datos del pedido que llegan a la imprenta</td><td>El borrador que la persona va llenando</td></tr></tbody></table></div>
+            <div class="callout" data-tone="danger"><span class="callout-icon">×</span><div><h3>No mutar una prop</h3><p>Si dentro de <code>Libro</code> escribes <code>props.titulo = props.titulo.toUpperCase()</code>, la consola dice <code>Cannot assign to read only property 'titulo' of object '#&lt;Object&gt;'</code>. Para mostrar un dato transformado, crea una variable nueva: <code>const tituloEnMayusculas = titulo.toUpperCase()</code>.</p></div></div>
+
+            <h3>Variantes y casos límite</h3>
+            <p><strong>Valor por defecto.</strong> <code>function Libro({ titulo, paginas = 0 })</code> muestra 0 páginas cuando la prop no llega. Sirve para props opcionales; para una prop obligatoria como <code>servicio</code> no tiene sentido inventar un servicio.</p>
+            <p><strong>Texto o número.</strong> <code>paginas="250"</code> y <code>paginas={250}</code> se ven igual, pero el primero es texto: <code>"250" + 10</code> da <code>"25010"</code>; <code>250 + 10</code> da <code>260</code>. Comillas solo para textos; todo lo demás, entre llaves.</p>
+
+            <h3>Errores frecuentes</h3>
+            <div class="cards"><article class="card"><h3>Nombre distinto</h3><p><code>tituo</code> no llega a una firma que espera <code>titulo</code>. Compara el atributo con la firma.</p></article><article class="card"><h3>Prop ausente</h3><p><code>&lt;TarjetaServicio /&gt;</code> deja la página en blanco al leer <code>servicio.nombre</code>.</p></article><article class="card"><h3>Lista sin key</h3><p>La página funciona, pero React avisa en consola. Usa un valor único y estable.</p></article><article class="card"><h3>map sin return</h3><p>Con llaves después de <code>=&gt;</code>, hace falta <code>return</code>; con paréntesis, no.</p></article></div>
+
+            <h3>En un sistema real</h3>
+            <p>En equipos grandes, las props de cada componente se documentan y se revisan con TypeScript. Sin TypeScript, la mejor defensa es lo que hiciste hoy: firmas cortas que muestran qué espera cada componente y objetos con la misma forma que la API.</p>
+            <div class="callout" data-tone="success"><span class="callout-icon">→</span><div><h3>Conexión</h3><p>Las props son a los componentes lo que los parámetros a las funciones del Módulo 1. La lista crece sola y el servicio pausado se nota. En la Clase 2, <code>servicios</code> deja de venir de un archivo y llega de <code>agendia-api</code>.</p></div></div>
+            <article class="question-card"><span class="component-label">Transferencia · en pantalla</span><h3>Una app de domicilios muestra restaurantes cercanos en tarjetas con nombre, tiempo y costo; si está cerrado, dice “Cerrado”. ¿Qué componente se repite, qué props recibiría y dónde va esa decisión?</h3><details><summary>Ver respuesta</summary><p>Un solo componente, por ejemplo <code>TarjetaRestaurante</code>, repetido con <code>.map</code> y el <code>id</code> como <code>key</code>. Recibe un objeto <code>restaurante</code> con nombre, tiempo, costo y si está abierto. La decisión va dentro de la tarjeta, con un ternario sobre <code>restaurante.abierto</code>.</p></details></article>
+          </div>
+        </section>
+
+        <section class="section view" id="traza-practica" data-accent="0" data-layout="canvas" data-escena="practica" hidden>
+          <div class="sec-head"><span class="sec-n">Integración</span><h2 class="sec-t">Del arreglo a la pantalla</h2><p class="sec-s">La traza completa permite explicar quién llama a quién y dónde cambia cada dato.</p></div>
+          <div class="body">
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Traza completa</span><span class="code-file">agendia-web</span></div></div><pre><code class="language-text">Navegador abre http://localhost:5173/
+↓
+index.html → &lt;div id="root"&gt; + main.jsx
+↓
+main.jsx → createRoot(#root).render(&lt;App /&gt;)
+↓
+App()
+   import { servicios } → arreglo de 4 objetos
+   devuelve main: &lt;Encabezado /&gt;, &lt;ListaServicios servicios={servicios} /&gt;
+↓
+Encabezado() → header con el nombre y la descripción de Huellitas
+ListaServicios({ servicios: [4 objetos] })
+   servicios.map → 4 TarjetaServicio con key 1, 2, 3, 4
+↓
+TarjetaServicio({ servicio: { id: 1, nombre: 'Baño completo', duracionMin: 60, precio: 45000, activo: true } })
+   precio = "45.000" → activo true → p "$45.000"
+TarjetaServicio({ servicio: { id: 2, … } }) → "$65.000"
+TarjetaServicio({ servicio: { id: 3, … activo: false } }) → "No disponible por ahora"
+TarjetaServicio({ servicio: { id: 4, … } }) → "$15.000"
+↓
+Página: &lt;main&gt;&lt;header&gt;…&lt;/header&gt;&lt;section class="grid …"&gt;&lt;article&gt;…&lt;/article&gt; ×4&lt;/section&gt;&lt;/main&gt;</code></pre></div>
+            <p>En la Clase 2 cambia solo la línea de arriba de <code>App</code>: <code>servicios</code> deja de venir de un archivo y llega de <code>GET /api/servicios</code>.</p>
+
+            <h3>Guardar el avance</h3>
+            <p><code>agendia-web</code> es un proyecto aparte de <code>agendia-api</code>, así que tiene su propio repositorio.</p>
+            <div class="code-block"><div class="code-head"><div><span class="code-context">Desde agendia-web</span><span class="code-file">terminal</span></div></div><pre><code class="language-bash">git init
+git status
+git add .
+git commit -m "feat: interfaz de Agendia con Vite, Tailwind y catálogo de servicios"</code></pre></div>
+            <p>En <code>git status</code> no deben aparecer <code>node_modules/</code> ni <code>dist/</code>. En GitHub crea un repositorio vacío llamado <code>agendia-web</code> y sigue “push an existing repository”.</p>
+
+            <article class="mision"><div class="mision-head"><span class="mision-marca">5</span><h3 class="mision-titulo">Taller del módulo · La interfaz de Estudio Prana</h3></div><div class="mision-grid">
+              <div class="mision-item"><strong>Situación</strong><p>Lucía ya tiene su API, pero los alumnos no saben usar Postman. Quiere una página con clases de yoga: nombre, instructora, horario y cupos; si una está llena, debe notarse.</p></div>
+              <div class="mision-item"><strong>Construcción</strong><p>En tu fork de <code>taller-prana-api</code>: <strong>Sync fork → Update branch</strong>, <code>git pull</code> y <code>npm install</code>. Desde la raíz crea <code>web/</code> con <code>npm create vite@latest web -- --template react --no-interactive</code>, instala Tailwind y construye <code>data/clases.js</code> —al menos cuatro clases, una con <code>cupo: 0</code>—, <code>Encabezado</code>, <code>TarjetaClase</code> —<strong>Cupos: N</strong> o <strong>Clase llena</strong>— y <code>ListaClases</code> con <code>.map</code> y <code>key</code>. El enunciado está en <code>enunciados/fase-5.md</code>.</p></div>
+              <div class="mision-item" data-resultado><strong>Comprobación</strong><p><code>npm test -- F5</code> en verde. Haz commit y <code>git push</code>; tu <strong>Nota M2</strong> aparece en el mismo Pull Request. Checkpoint: domingo 13 de diciembre, 11:59 p. m.</p></div>
+            </div><p><strong>Uso de IA:</strong> nivel 1, Revisor. Escribe cada componente y después pide revisión en modo Ask.</p></article>
+
+            <h3>Mapa final de archivos</h3>
+            <div class="table-wrap"><table><thead><tr><th>Archivo</th><th>Ruta</th><th>Estado final</th></tr></thead><tbody><tr><td>Proyecto completo</td><td><code>agendia-web/</code></td><td>Plantilla de React con Vite 8 y oxlint</td></tr><tr><td><code>vite.config.js</code></td><td>raíz</td><td>Completo · 8 líneas</td></tr><tr><td><code>index.html</code></td><td>raíz</td><td>Completo · 13 líneas</td></tr><tr><td><code>main.jsx</code></td><td><code>src/</code></td><td>Completo · 10 líneas</td></tr><tr><td><code>index.css</code></td><td><code>src/</code></td><td>Completo · 1 línea</td></tr><tr><td><code>App.jsx</code></td><td><code>src/</code></td><td>Completo · 14 líneas</td></tr><tr><td><code>Encabezado.jsx</code></td><td><code>src/components/</code></td><td>Completo · 10 líneas</td></tr><tr><td><code>TarjetaServicio.jsx</code></td><td><code>src/components/</code></td><td>Completo · 17 líneas</td></tr><tr><td><code>ListaServicios.jsx</code></td><td><code>src/components/</code></td><td>Completo · 13 líneas</td></tr><tr><td><code>servicios.js</code></td><td><code>src/data/</code></td><td>Completo · 8 líneas</td></tr></tbody></table></div>
+          </div>
+        </section>
+
+        <section class="section view" id="cierre" data-accent="1" data-layout="canvas" data-escena="cierre" hidden>
+          <div class="sec-head"><span class="sec-n">Cierre y puente</span><h2 class="sec-t">Agendia ya tiene una interfaz</h2><p class="sec-s">El catálogo dejó de ser un JSON para convertirse en una pantalla reusable y preparada para conectarse a la API.</p></div>
+          <div class="body">
+            <h3>Lo que resolvimos</h3>
+            <p>La recepcionista de Huellitas se perdía en Postman. Hoy Agendia tiene una interfaz: un proyecto de React creado con Vite, con estilos de Tailwind, que muestra el catálogo completo en tarjetas, con el precio en formato colombiano y el Spa relajante marcado como no disponible. Agregar un servicio al arreglo agrega una tarjeta sin tocar ningún componente.</p>
+            <h3>Las tres ideas que se quedan</h3>
+            <ol class="objetivos"><li><div><p class="obj-texto"><strong>Una herramienta de construcción traduce lo que escribes a lo que entiende el navegador.</strong></p><p class="obj-evidencia">Vite convierte JSX en llamadas de función, resuelve los paquetes de npm y actualiza la página al guardar.</p></div></li><li><div><p class="obj-texto"><strong>Un componente es una función que devuelve interfaz.</strong></p><p class="obj-evidencia">Se escribe una vez, con nombre en mayúscula, y se usa como etiqueta cuantas veces haga falta.</p></div></li><li><div><p class="obj-texto"><strong>Las props son los parámetros del componente.</strong></p><p class="obj-evidencia">El padre decide los datos, el hijo los pinta y no los cambia; lo que es igual en todas las copias se queda dentro del componente.</p></div></li></ol>
+            <div class="callout" data-tone="success"><span class="callout-icon">✓</span><div><h3>La decisión técnica que prepara la Clase 2</h3><p>Los datos de prueba tienen <strong>la misma forma que la API</strong>. Conectar el backend no obliga a cambiar ninguna tarjeta.</p></div></div>
+            <article class="correo"><div class="correo-head"><span class="correo-avatar">EA</span><div><p class="correo-remitente">Equipo de desarrollo</p><p class="correo-ruta">Para: Valentina Rojas · valentina@huellitasspa.co</p></div><span class="correo-fecha">Enviado</span></div><div class="correo-asunto">Ya existe la pantalla del catálogo</div><div class="correo-body"><p>Hola, Valentina:</p><p>Ya tenemos la primera pantalla de Agendia: el catálogo de Huellitas con cada servicio en su tarjeta, con la duración y el precio. Se ve bien en la tablet, en dos columnas.</p><p>El Spa relajante aparece con el aviso “No disponible por ahora”. Cuando la tina esté lista, se activa y vuelve a mostrar su precio.</p><p>Por ahora la pantalla usa una copia del catálogo. La próxima semana la conectamos con Agendia, para que cualquier cambio de precio se vea solo.</p><p>Saludos,<br>Equipo Agendia</p></div></article>
+            <h3>Lo que queda abierto</h3>
+            <p>La pantalla muestra una copia escrita a mano. Si Valentina cambia un precio en la base de datos, la recepcionista sigue viendo el viejo. Además, hay una sola pantalla: la agenda del día y el detalle de un servicio necesitan sus propias direcciones.</p>
+            <h3>Puente a la Clase 2</h3>
+            <p>La interfaz le pedirá los servicios a <code>agendia-api</code> con Axios, mostrará “Cargando…” mientras llegan y un mensaje claro si la API falla. Aparecen React Router —una dirección por pantalla— y las carpetas <code>pages/</code>, <code>services/</code> y <code>api/</code>.</p>
+            <h3>¿Ya puedo…?</h3>
+            <ul class="checklist"><li>Explicar qué hace Vite entre mi código y el navegador, abriendo <code>http://localhost:5173/src/App.jsx</code> y señalando en qué se convirtió una etiqueta de JSX.</li><li>Construir componentes funcionales con JSX, cada uno en su archivo dentro de <code>src/components/</code>, y usarlos desde <code>App</code> sin errores en la consola.</li><li>Construir un componente que cambia según sus props, de modo que la misma <code>TarjetaServicio</code> pinte los cuatro servicios y el pausado diga “No disponible por ahora”.</li><li>Reconocer, en la pantalla de un negocio distinto, qué pieza se repite, qué cambia entre copias y qué props recibiría.</li></ul>
+          </div>
+        </section>
+
+        <section class="section view" id="glosario" data-accent="2" data-layout="canvas" data-escena="consulta" hidden>
+          <div class="sec-head"><span class="sec-n">Consulta</span><h2 class="sec-t">Glosario de la clase</h2><p class="sec-s">Busca el término cuando necesites reconstruir la idea técnica y su analogía.</p></div>
+          <div class="body"><div class="glosario">
+            <article class="glos-item" data-term="vite"><h3 class="glos-termino">Vite</h3><p class="glos-tecnica">Herramienta de construcción con servidor de desarrollo: traduce JSX, resuelve imports de npm, recarga en caliente y empaqueta para publicar.</p><p class="glos-vida">La imprenta que convierte el manuscrito en un libro que cualquiera puede leer.</p><p class="glos-donde">Vite · Concepto</p></article>
+            <article class="glos-item" data-term="hmr"><h3 class="glos-termino">HMR · recarga en caliente</h3><p class="glos-tecnica">El servidor reemplaza en el navegador solo el módulo que cambió, sin recargar la página y conservando lo que había en pantalla.</p><p class="glos-vida">Cambiar una llanta sin desarmar el carro entero.</p><p class="glos-donde">Vite · Míralo funcionar</p></article>
+            <article class="glos-item" data-term="spa"><h3 class="glos-termino">SPA · Single Page Application</h3><p class="glos-tecnica">Aplicación web con una sola página HTML cuyo contenido pinta y cambia JavaScript en el navegador.</p><p class="glos-vida">Un tablero de corcho donde se cambian las hojas sin cambiar el tablero.</p><p class="glos-donde">Vite · Cómo funciona por dentro</p></article>
+            <article class="glos-item" data-term="tailwind-css"><h3 class="glos-termino">Tailwind CSS</h3><p class="glos-tecnica">Librería de CSS de clases utilitarias; genera solo el CSS de las clases que el proyecto usa.</p><p class="glos-vida">Una caja de fichas con un solo atributo cada una que se combinan.</p><p class="glos-donde">Vite · Aplicación</p></article>
+            <article class="glos-item" data-term="componente-funcional"><h3 class="glos-termino">Componente funcional</h3><p class="glos-tecnica">Función de JavaScript con nombre en mayúscula que devuelve JSX; se usa como etiqueta.</p><p class="glos-vida">El sello de la notaría: se fabrica una vez y se estampa muchas.</p><p class="glos-donde">Componentes y JSX · Concepto</p></article>
+            <article class="glos-item" data-term="jsx"><h3 class="glos-termino">JSX</h3><p class="glos-tecnica">Sintaxis parecida a HTML dentro de JavaScript; cada etiqueta se traduce a una llamada que crea un elemento de React.</p><p class="glos-vida">Las anotaciones del manuscrito que la imprenta sabe interpretar.</p><p class="glos-donde">Componentes y JSX · Concepto</p></article>
+            <article class="glos-item" data-term="classname"><h3 class="glos-termino"><code>className</code></h3><p class="glos-tecnica">Nombre del atributo de clases CSS en JSX, porque <code>class</code> es palabra reservada de JavaScript.</p><p class="glos-vida">El mismo campo de un formulario con otro rótulo, porque el original ya estaba ocupado.</p><p class="glos-donde">Vite · Aplicación</p></article>
+            <article class="glos-item" data-term="elemento-raiz-fragmento"><h3 class="glos-termino">Elemento raíz y fragmento</h3><p class="glos-tecnica">Todo componente devuelve un solo elemento que contiene a los demás; <code>&lt;&gt;…&lt;/&gt;</code> agrupa sin crear etiqueta.</p><p class="glos-vida">Una caja que contiene todos los artículos de un pedido.</p><p class="glos-donde">Componentes y JSX · Cómo funciona por dentro</p></article>
+            <article class="glos-item" data-term="export-default-import"><h3 class="glos-termino"><code>export default</code> e <code>import</code></h3><p class="glos-tecnica"><code>export default</code> ofrece el valor principal de un archivo; <code>import X from './archivo'</code> lo trae.</p><p class="glos-vida">La puerta principal de una casa frente a las puertas laterales con nombre.</p><p class="glos-donde">Vite · Aplicación</p></article>
+            <article class="glos-item" data-term="props"><h3 class="glos-termino">Props</h3><p class="glos-tecnica">Datos que el componente padre le pasa al hijo como atributos; llegan en un objeto y son de solo lectura.</p><p class="glos-vida">Las casillas del formulario de pedido de una imprenta de tarjetas.</p><p class="glos-donde">Props · Concepto</p></article>
+            <article class="glos-item" data-term="desestructuracion"><h3 class="glos-termino">Desestructuración</h3><p class="glos-tecnica">Sintaxis que saca propiedades de un objeto a variables con su nombre: <code>function Libro({ titulo, paginas })</code>.</p><p class="glos-vida">Abrir el sobre y poner cada documento en su bandeja.</p><p class="glos-donde">Props · Míralo funcionar</p></article>
+            <article class="glos-item" data-term="key"><h3 class="glos-termino"><code>key</code></h3><p class="glos-tecnica">Prop especial, única y estable, que React exige en los elementos de una lista para distinguirlos cuando cambia.</p><p class="glos-vida">El número de cédula: dos personas pueden llamarse igual, pero la cédula las distingue.</p><p class="glos-donde">Props · Aplicación</p></article>
+            <article class="glos-item" data-term="operador-ternario"><h3 class="glos-termino">Operador ternario en JSX</h3><p class="glos-tecnica"><code>condición ? A : B</code>, una expresión que elige entre dos valores para pintar una cosa u otra.</p><p class="glos-vida">El letrero de “Abierto / Cerrado” que se voltea según la hora.</p><p class="glos-donde">Props · Aplicación</p></article>
+          </div></div>
+        </section>
+
+        <section class="section view" id="documentacion" data-accent="3" data-layout="canvas" data-escena="consulta" hidden>
+          <div class="sec-head"><span class="sec-n">Consulta</span><h2 class="sec-t">Documentación para continuar</h2><p class="sec-s">Recursos oficiales y prácticas alineadas con lo construido en Agendia.</p></div>
+          <div class="body"><ul class="docs">
+            <li><div class="doc-meta"><span class="doc-fuente">React · Documentación oficial</span><span class="doc-tipo">Documentación</span><span class="doc-idioma">Español</span></div><a class="doc-titulo" href="https://es.react.dev/learn/describing-the-ui" target="_blank" rel="noopener noreferrer">Describir la UI</a><p class="doc-que-leer">Lee “Tu primer componente”, “Escribir marcado con JSX”, “JavaScript en JSX con llaves” y “Pasar props a un componente”. Cambia un texto en cada ejemplo editable y mira el resultado.</p></li>
+            <li><div class="doc-meta"><span class="doc-fuente">Tailwind CSS · Instalación</span><span class="doc-tipo">Documentación</span><span class="doc-idioma">Inglés</span></div><a class="doc-titulo" href="https://tailwindcss.com/docs/installation" target="_blank" rel="noopener noreferrer">Instalar Tailwind CSS con Vite</a><p class="doc-que-leer">Compara sus tres pasos —instalar paquetes, agregar el plugin y escribir <code>@import "tailwindcss"</code>— con lo que hiciste en <code>agendia-web</code>.</p></li>
+            <li><div class="doc-meta"><span class="doc-fuente">freeCodeCamp Español</span><span class="doc-tipo">Video</span><span class="doc-idioma">Español</span></div><a class="doc-titulo" href="https://www.youtube.com/watch?v=6Jfk8ic3KVk" target="_blank" rel="noopener noreferrer">Aprende React desde cero</a><p class="doc-que-leer">Mira de 00:29:35 a 00:56:59 para JSX y componentes, y de 02:21:01 a 02:29:32 para props. El curso usa <code>create-react-app</code>; sáltate esa parte porque aquí trabajas con Vite.</p></li>
+            <li><div class="doc-meta"><span class="doc-fuente">React · Desafíos</span><span class="doc-tipo">Práctica interactiva</span><span class="doc-idioma">Español</span></div><a class="doc-titulo" href="https://es.react.dev/learn/passing-props-to-a-component" target="_blank" rel="noopener noreferrer">Pasar props a un componente</a><p class="doc-que-leer">Resuelve “Extraer un componente” en el editor de la página. Es la misma decisión que tomaste al sacar <code>TarjetaServicio</code>.</p></li>
+            <li><div class="doc-meta"><span class="doc-fuente">React · Desafíos</span><span class="doc-tipo">Práctica interactiva</span><span class="doc-idioma">Español</span></div><a class="doc-titulo" href="https://es.react.dev/learn/rendering-lists" target="_blank" rel="noopener noreferrer">Renderizado de listas</a><p class="doc-que-leer">Lee “Mantener los elementos de una lista en orden con key” y “Reglas de las keys”; después resuelve “Dividir una lista en dos”.</p></li>
+          </ul><footer class="doc-foot">© 2026 Ana Alvarado · Educadora Tech &amp; Desarrolladora Full Stack · Todos los derechos reservados · linkedin.com/in/ana-alvarado-instructora-full-stack</footer></div>
+        </section>
+
+
+      </div>
+
+      <nav class="view-controls" id="viewControls" aria-label="Navegación entre secciones">
+        <button class="view-btn" id="prevView" type="button" aria-label="Sección anterior">←</button>
+        <span class="view-position" id="viewPosition" aria-live="polite">Portada</span>
+        <button class="view-btn" id="nextView" type="button" aria-label="Sección siguiente">→</button>
+      </nav>
+    </main>
+  </div>
+
+  <div class="watermark" aria-hidden="true">© 2026 ANA ALVARADO</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.9.1/mermaid.min.js"></script>
+  <script src="anaclase-v12.js"></script>
+</body>
+</html>
